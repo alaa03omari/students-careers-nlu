@@ -1,0 +1,105 @@
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python caches and test artifacts
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+node_modules/
+dist/
+build/
+*.egg-info/
+
+# Editor and operating-system artifacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Environment files and credentials
+.env
+.env.*
+*.env
+*.env.*
+.envrc
+!.env.example
+!.env.*.example
+!*.env.example
+credentials*.json
+secrets*.json
+tokens*.json
+*.sqlite
+*.sqlite3
+*.db
+
+# Private keys and secret files
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.keystore
+*.jks
+*.kdbx
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*.temp
+
+# Local datasets, review records, and backups
+/data/backups/
+/data/drafts/
+/data/raw/
+/data/review/
+/corrections_*.json
+/data/processed/weak-label-candidate-20261219T133806Z-d5bb0b83/
+
+# Protected test candidates, reviews, and published artifacts
+/data/test/
+/data/**/test.jsonl
+/data/**/synthetic_test*
+/data/**/synthetic-test*
+/data/**/protected_test*
+/data/**/protected-test*
+
+# Local-only inventory of machine and working-tree artifacts
+/docs/PROJECT_STRUCTURE_AUDIT.md
+
+# Local model weights and generated machine-readable reports
+/models/*
+!/models/README.md
+!/models/.gitkeep
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.onnx
+*.gguf
+*.h5
+*.hdf5
+*.pkl
+/reports/**/metadata.json
+/reports/**/*training.jsonl
+/reports/**/predictions.jsonl
+/reports/**/results.jsonl
+/reports/**/error_analysis.jsonl
+/reports/**/report.json
+/reports/**/runtime.json
