@@ -2,7 +2,6 @@ import argparse
 import json
 import sys
 from collections import Counter, defaultdict
-from enum import Enum
 from pathlib import Path
 from typing import Any
 
@@ -18,60 +17,18 @@ from pydantic import (
 from src.data.generation.manager import classify_comparison_type
 from src.data.generation.quality import validate_generated_batch
 from src.data.normalization import normalize_text
+from src.data.taxonomy import (
+    ComparisonType,
+    IntentType,
+    LanguageType,
+    SlotType,
+    SplitType,
+)
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DRAFTS_PATH = PROJECT_ROOT / "data" / "drafts" / "generated_drafts.jsonl"
 DATASET_PATH = PROJECT_ROOT / "data" / "raw" / "dataset.jsonl"
-
-
-class SlotType(str, Enum):
-    MAJOR = "major"
-    UNIVERSITY = "university"
-    CITY = "city"
-    JOB_TITLE = "job_title"
-    DEGREE_LEVEL = "degree_level"
-    ADMISSION_YEAR = "admission_year"
-    COUNTRY = "country"
-    INDUSTRY = "industry"
-
-
-class IntentType(str, Enum):
-    COMPARE_PATHS = "compare_paths"
-    ASK_ADMISSION_SCORE = "ask_admission_score"
-    ASK_SALARY = "ask_salary"
-    ASK_UNIVERSITY_INFO = "ask_university_info"
-    ASK_TUITION_FEES = "ask_tuition_fees"
-    ASK_SCHOLARSHIP = "ask_scholarship"
-    ASK_JOB_REQUIREMENTS = "ask_job_requirements"
-    ASK_CAREER_PATH = "ask_career_path"
-    ASK_UNIVERSITY_LOCATION = "ask_university_location"
-    ASK_MAJOR_COURSES = "ask_major_courses"
-    ASK_JOB_OPPORTUNITIES = "ask_job_opportunities"
-    OUT_OF_SCOPE = "out_of_scope"
-
-
-class SplitType(str, Enum):
-    TRAIN = "train"
-    VALIDATION = "validation"
-    TEST = "test"
-
-
-class LanguageType(str, Enum):
-    JORDANIAN_ARABIC = "jordanian_arabic"
-    FORMAL_ARABIC = "formal_arabic"
-    CODE_SWITCHING = "code_switching"
-    ARABIZI = "arabizi"
-    ENGLISH = "english"
-
-
-class ComparisonType(str, Enum):
-    MAJOR_MAJOR = "major_major"
-    JOB_JOB = "job_job"
-    MAJOR_JOB = "major_job"
-    INDUSTRY_INDUSTRY = "industry_industry"
-    INDUSTRY_JOB = "industry_job"
-    INDUSTRY_MAJOR = "industry_major"
 
 
 class DraftSlot(BaseModel):

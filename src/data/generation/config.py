@@ -1,11 +1,19 @@
 from pathlib import Path
 
+from src.data.taxonomy import IntentType, SlotType
+
 
 # Project paths
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 DATASET_PATH = PROJECT_ROOT / "data" / "raw" / "dataset.jsonl"
 DRAFTS_PATH = PROJECT_ROOT / "data" / "drafts" / "generated_drafts.jsonl"
+GENERATION_APPROVED_PATH = (
+    PROJECT_ROOT / "data" / "generation_non_test" / "approved.jsonl"
+)
+GENERATION_DRAFTS_PATH = (
+    PROJECT_ROOT / "data" / "generation_non_test" / "drafts.jsonl"
+)
 TEST_CANDIDATES_PATH = PROJECT_ROOT / "data" / "test" / "test_candidates.jsonl"
 TEST_REVIEWS_PATH = PROJECT_ROOT / "data" / "test" / "test_review.jsonl"
 PROTECTED_TEST_PATH = PROJECT_ROOT / "data" / "test" / "protected_test.jsonl"
@@ -18,33 +26,11 @@ TEST_MANIFEST_PATH = (
 TOTAL_RECORDS = 2016
 RECORDS_PER_INTENT = 168
 
-INTENTS = [
-    "compare_paths",
-    "ask_admission_score",
-    "ask_salary",
-    "ask_university_info",
-    "ask_tuition_fees",
-    "ask_scholarship",
-    "ask_job_requirements",
-    "ask_career_path",
-    "ask_university_location",
-    "ask_major_courses",
-    "ask_job_opportunities",
-    "out_of_scope",
-]
+INTENTS = [intent.value for intent in IntentType]
 
 
 # Slot configuration
-SLOTS = [
-    "major",
-    "university",
-    "city",
-    "job_title",
-    "degree_level",
-    "admission_year",
-    "country",
-    "industry",
-]
+SLOTS = [slot.value for slot in SlotType]
 
 
 # Language distribution per intent

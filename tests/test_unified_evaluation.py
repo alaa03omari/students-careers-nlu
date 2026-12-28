@@ -137,6 +137,64 @@ class UnifiedRunnerTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Only validation"):
                 unified.load_evaluation_inputs()
 
+    def test_remediation_preflight_uses_249_ordered_records(self):
+        records = tuple(dataset_record(index) for index in range(249))
+        info = {"record_ids": [record.id for record in records]}
+        with patch.object(unified.few_shot, "load_few_shot_inputs", return_value=(records, info, (), "train", {})) as load:
+            result = unified.load_evaluation_inputs(use_remediation=True)
+            self.assertEqual(result[0], records)
+            load.assert_called_once_with(use_remediation=True)
+            with self.assertRaisesRegex(ValueError, "251"):
+                unified.load_evaluation_inputs()
+
+    def test_check_inputs_flag_reports_both_validation_fingerprints(self):
+        info = {
+            "validation_sha256": "derived", "validation_count": 249,
+            "original_validation_sha256": "original", "original_validation_count": 251,
+            "remediation_status": "REVIEW REMEDIATION CANDIDATE - NOT APPROVED DATA",
+            "validation_limitations": [
+                "Experimental derived weak-label validation subset, not an independent validation set.",
+            ],
+        }
+        with patch.object(unified, "load_evaluation_inputs", return_value=((), info, (), "train", {})) as load, patch.object(
+            unified, "checkpoint_identity", return_value={}
+        ), patch.object(unified, "code_hashes", return_value={}), patch.object(
+            unified, "_ollama_identity", side_effect=AssertionError("network")
+        ), patch("builtins.print") as output:
+            self.assertEqual(unified.main(["--check-inputs", "--use-remediation"]), 0)
+            load.assert_called_once_with(use_remediation=True)
+            summary = json.loads(output.call_args.args[0])
+            self.assertEqual((summary["validation_count"], summary["original_validation_count"]), (249, 251))
+            self.assertEqual((summary["validation_sha256"], summary["original_validation_sha256"]), ("derived", "original"))
+            self.assertEqual(summary["remediation_status"], info["remediation_status"])
+            self.assertEqual(summary["validation_limitations"], info["validation_limitations"])
+
+    def test_remediation_report_contains_verified_status(self):
+        info = {
+            "checkpoint": "fixture",
+            "remediation_status": "REVIEW REMEDIATION CANDIDATE - NOT APPROVED DATA",
+            "validation_limitations": [
+                "Experimental derived weak-label validation subset, not an independent validation set.",
+            ],
+        }
+        checkpoints = {
+            "checkpoints": {
+                "intent": {"id2label": {}},
+                "slot": {"id2label": {}},
+            },
+        }
+        model = SimpleNamespace(intent_labels={}, slot_labels={}, predict=lambda text: None)
+        with tempfile.TemporaryDirectory() as directory, patch.object(unified, "ROOT", Path(directory)), patch.object(
+            unified, "load_evaluation_inputs", return_value=((), info, (), "train", {})
+        ), patch.object(unified, "checkpoint_identity", return_value=checkpoints), patch.object(
+            unified, "code_hashes", return_value={}
+        ), patch.object(unified, "_ollama_identity", return_value={}), patch.object(
+            unified.AraBertInference, "load", return_value=model
+        ), patch.object(Path, "write_text", side_effect=RuntimeError("report captured")) as write:
+            with self.assertRaisesRegex(RuntimeError, "report captured"):
+                unified.main(["--use-remediation", "--run-name", "remediation"])
+            self.assertEqual(json.loads(write.call_args.args[0])["validation"], info)
+
     def test_normalization_and_failures_are_explicit(self):
         record = DatasetRecord.model_validate({
             "id": "r", "text": "  أَحمد  ", "normalized_text": "احمد",

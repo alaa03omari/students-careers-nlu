@@ -1,8 +1,9 @@
 import requests
 import json
+import os
 
 from .config import (
-    DRAFTS_PATH,
+    GENERATION_DRAFTS_PATH,
     OLLAMA_BASE_URL,
     OLLAMA_MODEL,
     MAX_GENERATION_ATTEMPTS,
@@ -52,13 +53,14 @@ def check_ollama_connection() -> bool:
 
 
 def save_drafts(examples: list[dict]) -> None:
-    DRAFTS_PATH.parent.mkdir(parents=True, exist_ok=True)
-
     existing_messages = load_existing_messages()
     batch_messages = set()
 
     # Validate the entire batch before writing
     for example in examples:
+        split = example.get("split")
+        if not isinstance(split, str) or split not in {"train", "validation"}:
+            raise ValueError("Draft split must be train or validation.")
         normalized = normalize_text(example["text"]).casefold()
 
         if normalized in existing_messages:
@@ -74,7 +76,8 @@ def save_drafts(examples: list[dict]) -> None:
         batch_messages.add(normalized)
 
     # Save only after all checks pass
-    with DRAFTS_PATH.open("a", encoding="utf-8") as file:
+    descriptor = os.open(GENERATION_DRAFTS_PATH, os.O_WRONLY | os.O_APPEND)
+    with os.fdopen(descriptor, "a", encoding="utf-8") as file:
         for example in examples:
             file.write(
                 json.dumps(example, ensure_ascii=False) + "\n"
@@ -100,6 +103,7 @@ def generate_examples(
     last_error = None
 
     for attempt in range(1, MAX_GENERATION_ATTEMPTS + 1):
+        existing_messages = load_existing_messages()
         try:
             response = requests.post(
                 f"{OLLAMA_BASE_URL}/api/chat",
@@ -185,7 +189,7 @@ def generate_examples(
                 expected_intent=intent,
                 expected_language=language,
                 expected_count=count,
-                existing_messages=load_existing_messages(),
+                existing_messages=existing_messages,
                 comparison_type=comparison_type,
             )
 

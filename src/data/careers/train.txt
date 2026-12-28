@@ -1,0 +1,473 @@
+@ msa
+x أيهما يتطلب تدريبًا ميدانيًا أطول، M أم N؟
+x!وازن بين العمل في I والعمل في K من حيث الاستقرار.
+a إلى أي حد ارتفع أدنى معدل للقبول في M عام Y؟
+a هل يكفي معدل ٨٧ لدراسة M في U؟
+p ما نطاق الدخل الشهري لمن يبدأ بصفة J في C؟
+u هل توفر U سكنًا مهيّأ للطلبة ذوي الإعاقة؟
+u!أريد تفاصيل نظام الحضور المسائي في U.
+f ما تكلفة إتمام D في M مع رسوم المختبرات؟
+f هل يمكن تقسيط رسوم الفصل الأول في U؟
+s!دلّني على جهات تموّل دراسة M في P.
+s هل تشمل منح U تكاليف التنقل؟
+r ما الخبرة التي تجعلني مؤهلًا لوظيفة J؟
+c كيف أنتقل من دراسة M إلى مجال I؟
+l في أي حي يقع الحرم الرئيسي لـU؟
+m!اعرض لي المواد الإجبارية في السنة الثانية من M.
+m هل تتضمن خطة M تدريبًا على البحث العلمي؟
+o ما فرص التوظيف المتاحة لدارسي M في C؟
+o هل تقبل مؤسسات I متدربين دون خبرة؟
+z!احجز لي مقعدًا في قطار الغد.
+z!انقل رسالة U إلى مجلد طلبات التبادل قبل أن أنساها.
+z!ألغِ التذكير بمقابلة التدريب واترك موعد مناقشة المشروع كما هو.
+.v هل تقصد بذلك آخر موعد للتسجيل أم موعد بدء المحاضرات؟
+.j عفوًا، كنت أقصد الفرع المسائي في رسالتي السابقة.
+.e لا أتفق مع اعتبار الراتب المعيار الوحيد للاختيار.
+.y نعم، أؤكد أنني أنهيت الفصل الأول.
+.w إلى اللقاء وأتمنى لكم يومًا موفقًا.
+z متى يبدأ فصل الشتاء فلكيًا؟
+.g تحية طيبة لفريق الإرشاد.
+.t+gratitude أشكركم على توضيح الخيارات بالتفصيل.
+.b أعتذر عن تكرار الاستفسار.
+.d+confusion احترت بعد قراءة دليلين متناقضين.
+.d+anxiety أخشى أن أختار مسارًا يفوق إمكاناتي.
+.d أنا أول من يلتحق بالجامعة في عائلتي.
+.d أعمل بدوام جزئي وأدرس ليلًا.
+.d+excitement,anxiety أنا متحمس للبداية وقلق من مسؤولياتها.
+.h+frustration سئمت من التنقل بين الصفحات بلا نتيجة.
+.d أبحث عن خيار يناسب مسؤولياتي العائلية.
+.k فهمت الآن ما تعنيه بالمسار.
+.d+sadness أحزنني أنني لم أنجح في المحاولة الأولى.
+
+@ msa
+x!قارن لي بين M وN من زاوية فرص الدراسات العليا.
+x أي المسارين أكثر مرونة في ساعات الدوام، العمل بصفة J أم بصفة H؟
+a كم بلغ الحد التنافسي لتخصص M في دفعة Y؟
+u كيف تستقبل U طلبات التحويل من خارج البلاد؟
+p كم يتقاضى من يشغل منصب J بعد خمس سنوات في P؟
+p هل يختلف أجر من يعمل بمسمى J بين القطاعين العام والخاص؟
+f!أحتاج تقديرًا لمصاريف سنة دراسية في U بغير السكن.
+s ما المستندات المطلوبة لمنحة التفوق في U؟
+s هل توجد بعثات متاحة للحصول على D في P؟
+r!حدد الشهادات المهنية الضرورية للعمل في I.
+r هل تتطلب وظيفة J إتقان لغة أجنبية ثانية؟
+c ما الخطوات العملية لبناء مسار مهني في I بعد التخرج؟
+c!اقترح عليّ مسارًا تدريبيًا ينتهي بوظيفة J.
+l ما أقرب محطة نقل عام إلى بوابة U؟
+m ما المواد الاختيارية التي تجمع M بإدارة المشاريع؟
+o كيف يبدو الطلب على وظيفة J في سوق C؟
+o ما الجهات التي تستقطب الخريجين الجدد في مجال I؟
+z!أضف موعد فحص السيارة إلى تقويمي.
+.v هل يمكنك توضيح ما تعنيه بكلمة «مشروط»؟
+.y صحيح، هذا هو البريد الذي أقصده.
+.e أخالفك الرأي في أهمية الترتيب العالمي بالنسبة لي.
+.j تصحيح بسيط، سأتخرج في الصيف المقبل وليس هذا العام.
+.w أستودعكم الله، نلتقي بعد ظهور النتائج.
+z هل يمكنك تحويل هذا الملف إلى صورة؟
+.g مساء الخير أيها الزملاء.
+.b أرجو المعذرة إن أطلت عليكم.
+.t+gratitude ممتن للوقت الذي خصصتموه للإجابة.
+.d+anxiety يقلقني احتمال أن أضطر لترك عملي.
+.d أتابع دراستي بعد انقطاع دام خمس سنوات.
+.d+excitement لا أطيق الانتظار حتى أبدأ هذه التجربة!
+.h+anger أغضبني أن يُغلق الطلب دون تفسير.
+.d+confusion لم أفهم سبب اختلاف الإجابات التي تلقيتها.
+.d سأنتقل إلى مدينة جديدة في الخريف.
+.d أحتاج إلى اتخاذ قرار قبل نهاية الأسبوع.
+.k+satisfaction ارتحت للشرح الأخير واتضحت لي الصورة.
+.d+excitement,anxiety أشعر بالحماس لهذه الفرصة لكنني أخاف من الفشل.
+
+@ jordanian
+x شو بنصحوني أدرس لو بحب الشغل بإيدي، M ولا N؟
+x!فرجيني وين بتفرق شغلة J عن شغلة H.
+a قديش وقف قبول M عالتنافس بـU سنة Y؟
+a معدلي ٨٤، بطلعلي M عالعادي؟
+p أول ما أتعيّن J بC قديش بنزلي عالحساب؟
+u في باصات بتوصل طلاب U من المجمع؟
+f!بدي أحسب حق ساعات M مع رسوم التسجيل.
+f قديش بطلع عليّ فصل موازي بـU؟
+s وين بقدر أقدّم عمنحة بتغطي دراسة M؟
+r شو لازم يكون معي دورات عشان أشتغل J؟
+c من وين أبلّش إذا عبالي أفوت بمجال I؟
+l وين بلاقي البوابة الشمالية تبعت U؟
+m شو بنزّل مواد بأول فصل إذا دخلت M؟
+m بقدر أشوف شجرة مواد M قبل ما أسجل؟
+o في شغل لخريج M حوالين C ولا لازم أنقل؟
+o مين هالأيام بطلب موظفين بقطاع I؟
+z!شغّللي المنبه عالست ونص بكرا.
+.v قصدك قبل الخصم ولا بعده؟
+.j لا لحظة، قصدي الفصل الجاي مش هالفصل.
+.e مش مقتنع إنه الكل لازم يكمل دراسات عليا.
+.y آه أكيد، هاد رقمي الجامعي.
+.w بشوفكم بعد العطلة، سلام.
+z مين فاز بمباراة مبارح؟
+.g يعطيكم العافية يا جماعة.
+.b حقكم عليّ طولت بالحكي.
+.t+gratitude يسلموا إيديكم عنجد فدتوني.
+.d+confusion هسا أنا تهت بين الحكي اللي سمعته بالمدرسة وبالبيت.
+.d+anxiety والله خايف أندم بعدين وأرجع من الأول.
+.d شغلي عالشفتات وبدي أرتب وضعي من هسا.
+.h+frustration زهقت وأنا برن وما حدا برد عليّ.
+.d+excitement,anxiety متحمس لهالخطوة بس قلبي مو مطمن.
+.d أهلي تاركين القرار إلي هالمرة.
+.d معي أقل من أسبوع وأحسمها.
+.k آه هيك وصلتني الفكرة.
+.d+sadness زعلت كثير لما طلع اسمي عالاحتياط.
+
+@ palestinian
+x إيش أريح للي بدّه يشتغل من البيت، M ولّا N؟
+a قديش كان لازم أجيب بالتوجيهي عشان أنقبل في M سنة Y؟
+p بشغل J قديش الواحد بطلّع بالشهر في C؟
+u بنفع أداوم في U يومين بالأسبوع بس؟
+u!بدي حدا يفهّمني كيف بنقل ساعاتي على U.
+f قديش بدّي أوفّر عشان أدرس M على حسابي؟
+s في مجال آخد إعفا من نص القسط في U؟
+s كيف بقدر أجدّد منحتي إذا نزل معدلي شوي؟
+r إيش بطلبوا مني بمقابلة لشاغر J؟
+r بنفع أشتغل بمجال I من غير شهادة جامعة؟
+c كيف الواحد بصير J إذا خبرته كلها تطوع؟
+l وين بالزبط مبنى القبول تبع U؟
+m إيش في مساقات عملية ضمن M؟
+o وين ممكن ألاقي تدريب مدفوع في I قريب من C؟
+o هلّا في طلب عتخصص M ولا السوق مليان؟
+x من ناحية الترقيات إيش أحسن، I وإلا K؟
+z!ابعثلي نتيجة الدوري عالتلفون.
+z كيف بعمل خبز طابون بالبيت؟
+.g مرحبا فيكم، كيف الحال؟
+.t+gratitude الله يعطيكم العافية، عنجد وقفتوا معي.
+.b معلش غلّبتكم معي.
+.d+confusion مش عارف أفرّق بين الخيارات من كتر ما قرأت.
+.d+anxiety خايفة يروح عليّ الدور وأنا بستنى.
+.d بشتغل مع أبوي وبساعد بالدار كمان.
+.d لساتني بصفّ التوجيهي وبخطط لبعدين.
+.d+excitement مبسوطة كتير إني أخيرًا لقيت فرصة أكمّل!
+.h+frustration مش معقول كل ما أسأل يحوّلوني لحدا تاني.
+.d عندي مشوار طويل كل يوم عالمواصلات.
+.k آه مزبوط، هيك كان قصدي.
+.d+gratitude,anxiety مشكورين عالمساعدة بس بعدني خايفة من النتيجة.
+
+@ syrian
+x شو الفرق بالشغل اليومي بين J وH يا ترى؟
+a معقول يقبلوني بـM إذا علامتي أقل من مفاضلة Y بدرجتين؟
+a قديش طلع الحد الأدنى لمفاضلة M بـU؟
+p قديش عم يعطوا معاش لوظيفة J هالفترة؟
+u شو وضع الدوام بالشتوية بـU؟
+f إذا سجلت بـU في رسوم غير القسط السنوي؟
+s!دلّوني ع شي منحة لطلاب M ما بتشترط تفوّق.
+r شو البرامج اللي لازم أتقنها لحتى اتوظف J؟
+c شلون فيني فوت بمجال I وأنا دارس M؟
+c!رتبلي الخطوات لحتى صير J خلال كم سنة.
+l بأي منطقة من المدينة صايرة U؟
+m فيني أعرف شو بندرس بالسنة التحضيرية قبل M؟
+m شلون متوزعة مواد M بين نظري وعملي؟
+o لسا في فرص توظيف بقطاع I بC؟
+o إذا خلصت M شو فيني اشتغل غير التدريس؟
+x!بدي مقارنة بين M وN من ناحية مخابر ومشاريع.
+z شلون بدي رجع الصور المحذوفة من الموبايل؟
+z!ذكرني اسقي الزريعة المسا.
+.g أهلين وسهلين فيكن.
+.t+gratitude عنجد ممنونكن عكل هالتعب.
+.b اعذروني إذا عم كرر سؤالي.
+.d+confusion لهلق ما فهمت أي معلومة فيهن الصح.
+.d+anxiety كتير خايف ما يزبط معي الموضوع.
+.d صارلي سنتين عم اشتغل وعندي نية كمّل دراسة.
+.d أنا هلأ بآخر سنة مدرسة.
+.d+excitement مبسوطة من قلبي إني رح جرّب شي جديد.
+.h+anger عنجد عصّبني أسلوب الرد عالطلاب.
+.d مو فارقة معي المسافة قد ما بهمني الوقت.
+.d+excitement,anxiety فرحان بالفكرة وخايف بنفس الوقت من التغيير.
+.k إي تمام، فهمت عليك هلق.
+
+@ lebanese
+x برأيكن شو بيفرق M عن N بسوق الشغل؟
+a قدّيش لازم يكون معدّلي بالثانوي ليفوت اسمي عَ لائحة المقبولين بـM؟
+p إذا اشتغلت J بP قدي بدن يدفعولي بالساعة؟
+u فيني سجّل بU وأنا ناطرة إفادة التخرّج؟
+f قديش بيكلّف الكريديت الواحد بـM؟
+f!خبرني شو بيدخل ضمن قسط U غير المحاضرات.
+s في مساعدات مالية بU للي عندن إخوة بنفس الجامعة؟
+r أي مهارات بينقّوا على أساسها J جديد؟
+c إذا بدي إوصل لمنصب J شو لازم تكون أول محطة؟
+l U حد أي معلم معروف؟
+m!عطيني فكرة عن مشاريع التخرّج يلّي بياخدوها بـM.
+o بC في مطرح أوظّف شهادتي بـM؟
+o مين عم يوظّف هلّق بمجال I بدوام جزئي؟
+r بدّي خبرة قدّيش قبل ما قدّم على وظيفة J؟
+x وين التدرّج أسرع برأيك، بـI أو بـK؟
+s كيف فيّي قدّم عَ دعم لمرحلة D برّا البلد؟
+z!عملي لائحة أغاني للطريق.
+z كيف الطقس عالبحر هالويك إند؟
+.g بونجور، كيفكن اليوم؟
+.t+gratitude مرسي كتير عالشرح، ساعدتوني من قلب.
+.b سوري إذا عم إسأل بوقت غلط.
+.d+anxiety كتير شاغل بالي إذا رح إقدر كمّل.
+.d+confusion ضعنا بين هالخيارات وما بقى فهمنا شي.
+.d بعد عندي شهر قبل ما إمضي.
+.d بدي ضل قريبة من أهلي قد ما فيّي.
+.d+excitement عنجد متشوّقة بلّش هالمشوار!
+.h+frustration ملّيت من كتر ما عم بعت وما عم آخد جواب.
+.d شغلي بالليل وكل وقتي الفاضي قبل الضهر.
+.k هيك إيه، صارت واضحة.
+.d+sadness كتير زعلت لمّا عرفت إنو ما طلعلي مطرح.
+
+@ egyptian
+x أنهي مجال فيه سفر أكتر، I ولا K؟
+a تنسيق M وقف عند كام في Y؟
+p هو مرتب J بيكفي مصاريف المعيشة في C؟
+u التقديم في U أونلاين ولا لازم أروح بنفسي؟
+f لو هحوّل على M هدفع فرق مصاريف قد إيه؟
+s!عايز أعرف حكاية منح أوائل الدفعة في U.
+r لازم يبقى معايا شهادة إيه عشان أتقبل في شغل J؟
+c أبتدي إزاي من الصفر لحد ما أشتغل J؟
+l أنزل محطة إيه عشان أوصل لـU؟
+m إيه المواد اللي عليها امتحان عملي في M؟
+o هو خريج M بيلاقي شغل فين غير الحكومة؟
+p!ممكن تفصّل لي بدلات شغل J فوق الأساسي.
+x إيه اللي هدرسه في M ومش موجود في N؟
+f مصاريف D بتتحسب بالسنة ولا بالساعة في U؟
+r ينفع أقدم في I وأنا لسه طالب؟
+o فيه شغل عن بعد لخريجي M في P؟
+z!اطلبلي عربية توصلني البيت.
+z إزاي أظبط التكييف على البارد؟
+.g مساء الفل عليكم.
+.t+gratitude متشكر جدًا على صبركم معايا.
+.b آسف اتلخبطت وبعت السؤال مرتين.
+.d+confusion دماغي لفت ومبقتش فاهم حاجة من الجداول.
+.d+anxiety قلقان لأحسن آخد قرار غلط وأضيّع سنة.
+.d لسه مخلص ثانوية عامة ومستني الورق.
+.h+frustration اتخنقت من الموقع كل شوية يفصل.
+.d+excitement,anxiety أنا متحمسة أوي بس مرعوبة من أول يوم.
+.d بحاول أوفّق بين الشغل والبيت.
+.d نفسي أكون مستقلة ماديًا بعد التخرج.
+.k أيوه كده فهمتك تمام.
+.d+sadness صعبان عليا تعبي اللي راح السنة اللي فاتت.
+
+@ saudi
+x وش يفرق مسار M عن N لو هدفي أشتغل لحسابي؟
+a كم آخر نسبة موزونة انقبلت في M بU؟
+p كم راتب J مع البدلات أول سنة في C؟
+u ودي أعرف إذا U تقبل طلبات الزيارة من جامعة ثانية؟
+f وش الرسوم اللي أدفعها لو اعتذرت عن ترم في U؟
+s فيه ابتعاث داخلي يشمل تخصص M؟
+r وش الرخص اللي لازم أطلعها عشان أشتغل J؟
+c كيف أغيّر مجالي من M إلى I بالتدريج؟
+l وين موقع فرع U اللي فيه عمادة القبول؟
+m وش المواد اللي لها متطلبات سابقة في M؟
+o إذا تخصصت M وين أقدر أتدرب تدريب تعاوني؟
+o وش أكثر الوظايف المطلوبة بقطاع I هالسنة؟
+a نسبة ٩١ تدخلني M ولا أحتاج أعلى؟
+s!أبي طريقة التقديم على منحة D في P.
+p وش متوسط دخل اللي يشتغل J بعقد مؤقت؟
+r هل الدبلوم يكفي عشان ألقى شغل في I؟
+z!احذف موعد العشا من التقويم.
+z وش أفضل طريقة أنظف فيها سماعاتي؟
+.g يا هلا ومسهلا.
+.t+gratitude بيّض الله وجيهكم ما قصرتوا معي.
+.b معذرة على الإطالة يا جماعة.
+.d+confusion صرت محتار مرة من كثر الكلام اللي أسمعه.
+.d+anxiety شايل هم القرار من الحين.
+.d ودي أستقر حول أهلي بعد التخرج.
+.d عندي دوام لين العصر طول الأسبوع.
+.h+anger والله قهرتني طريقة تعاملهم مع طلبي.
+.d+excitement متحمسة حيل أجرب شي مختلف هالمرة.
+.k أبشر وصلت المعلومة.
+.d سمعت آراء واجد من زملائي.
+.d+anxiety,gratitude مشكورين على وقفتكم معي بس للحين شايل هم.
+
+@ iraqi
+x شنو الاختلاف بين M وN من ناحية التعيين؟
+a معدلات القبول مال M شكد صارت بـY؟
+p بشهادة جديدة شكد ينطون راتب لو اشتغل J؟
+u أكو دراسة مسائية بـU لو بس صباحي؟
+f القسط مال M يشمل أجور المختبر لو وحدها؟
+s شلون أحصل تخفيض عن طريق منحة بـU؟
+r شنو لازم أتعلم حتى يقبلوني بوظيفة J؟
+c شلون أصير J إذا ما عندي خبرة كلش؟
+l من أريد أروح لـU يا شارع أسلك؟
+m شكد مادة أساسية عدهم بالمرحلة الأولى قسم M؟
+o اكو مجال لخريج M يشتغل بالقطاع الخاص بـC؟
+o وين أكدر أحصل فرصة تدريب بمجال I؟
+f!احسبلي كلفة دراسة D بـP تقريبًا.
+x!أريد أعرف الفرق بين شغل J وشغل H من ناحية المخاطر.
+u شنو الأقسام اللي يگدر يحوّل إلها الطالب بـU؟
+m أكو تدريب صيفي إجباري بدراسة M؟
+z!دزلي تذكير أشتري خبز من أطلع.
+z شلون أغير نغمة الموبايل؟
+.g هلا بيكم شلونكم؟
+.t+gratitude ممنون منكم هواية على المساعدة.
+.b آسف تعبتكم وياي.
+.d+anxiety كلش خايف ما ألحق أرتب أموري.
+.d+confusion ضعت بين الأجوبة وما أعرف يا واحد أصدّق.
+.d هسه أني آخر سنة بالمدرسة.
+.h+frustration تعبت من المراجعات وكل مرة يرجعوني.
+.d+excitement فرحان هواية بهاي الفرصة الجديدة.
+.d عندي شغل الصبح بس العصر فاضي.
+.d دأفكر أغير خطتي للسنة الجاية.
+.k زين هسه افتهمت.
+.d+sadness انكسرت فرحتي من وصلني الرفض.
+
+@ english
+x Which involves more client contact, working as a J or as a H?
+a How high did the entry cutoff for M climb in Y?
+p What would a junior J in C take home after deductions?
+u Does U offer evening access to labs for commuters?
+f!Break down the first semester bill for M at U.
+s Can a part-time student apply for funding at U?
+r Would a portfolio count in place of experience for a J role?
+c How do I move from M into I without starting over?
+l Which station is within walking distance of U?
+m What does the first year of M cover besides electives?
+o Who hires M graduates for remote work in P?
+o Are there paid placements in I around C?
+x!Walk me through the differences in workload between M and N.
+m Which courses in M include a field placement?
+s What would make me lose a scholarship at U?
+f Do international students pay extra to study M?
+z!Reserve a table for my graduation dinner.
+z!Archive the open day invitation from U and mark the rest as read.
+.v By placement do you mean paid work or shadowing?
+.j My mistake, I meant next autumn rather than this spring.
+.y Yes, I can confirm that my offer is unconditional.
+.e I disagree that a desk job is my only option.
+.w Goodbye for now, I'll check back next term.
+z Can you set an alarm for the morning of my interview?
+.g Good afternoon, everyone!
+.t+gratitude I really appreciate how carefully you explained the options.
+.b Sorry for sending so many questions at once.
+.d+confusion The advice I've had so far has left me completely lost.
+.d+anxiety I'm worried I might be making an expensive mistake.
+.d I work night shifts and look after my brother in the morning.
+.d+excitement,anxiety I'm thrilled to start but scared about moving away.
+.h+frustration I'm fed up with being passed from one office to another.
+.k Got it, that makes sense now.
+.d My current contract runs out next spring.
+.d I'm the first in my family to consider college.
+.d+sadness I'm still sad about the rejection last week.
+
+@ english
+x If I prefer fieldwork to desk work, would M or N suit me better?
+a Is there a minimum grade for transfer applicants to M at U?
+p How much does a J earn per hour on a freelance contract?
+u!Tell me about childcare facilities on campus at U.
+f What expenses should I budget for beyond tuition at U?
+s Who qualifies for a research grant for a D in M?
+r Do employers in I expect applicants to speak two languages?
+c!Map out a route from an internship to a permanent J position.
+l Where is the admissions office on the U campus?
+m Can I avoid advanced statistics in M?
+o What can I do with M if I want to stay in C?
+r What sort of work samples should a prospective J bring to an interview?
+p Does a D make much difference to pay in I?
+a What was the lowest score admitted to U for M last fall?
+c Which certifications should I pursue first to build a career in I?
+x How do promotion prospects differ across I and K?
+z!Turn my lecture recording into a ringtone.
+z What's the forecast for the day of the campus tour?
+.g Hi there, hope your week's going well.
+.t+gratitude Thanks for taking my circumstances seriously.
+.b Apologies if this came up in the previous session.
+.d+anxiety I keep losing sleep over this decision.
+.d+confusion I can't tell which of the two guides is out of date.
+.d My plans changed when my partner took a job abroad.
+.d I have a year to prepare before I leave school.
+.h+anger I'm furious that my case was closed without a reply.
+.d+excitement I'm genuinely excited to try something new!
+.d I have to fit everything around my shifts at the café.
+.k+satisfaction That explanation finally put my mind at ease.
+.d+gratitude,anxiety I'm grateful for the advice, though I'm still nervous.
+
+@ arabizi
+x shu a7san lal shoghol barra, M wala N?
+a kam lazim ajeeb bel tawjihi 3ashan adros M?
+p adesh ma3ash J b C awal ma yballesh?
+u fi sakan lal 6ollab b U?
+f kam bikalef il fasel law sajalt M?
+s keef ba2dar a5od men7a la D b P?
+r shu lazim ykoon 3andi maharat la ashteghel J?
+c mn wein abda eza baddi aseer J?
+l wein maktab el tasjil taba3 U?
+m shu as3ab mawad el sana el oola b M?
+o fi fora9 shoghol b I la 7ada jdeed?
+o iza darast M wein momken atdarrab b C?
+x ay a7san lal dawem el maren J aw H?
+a sho kan a2al mo3adal la M b U?
+f el rosoom b U bel sa3a aw bel fasel?
+s fi da3em mali la 6ollab M?
+z!7ot monabbeh 3al sab3a bokra.
+z keef a3mal 2ahwe bdoon sokkar?
+.g mar7aba ya jama3a!
+.t+gratitude shokran kteer 3al mosa3ade.
+.b asef iza 6awalt 3aleikom.
+.d+confusion ana de3et mn ketret el 7aki.
+.d+anxiety 5ayfe ma al7a2 a5tar.
+.d ba3di bel madrase w bafakker mn halla2.
+.d+excitement met7ammes aballesh eshi jdeed!
+.h+frustration zehe2t w ana bastanna rad.
+.d 3andi shoghol ba3d el dohor.
+.k ah tamam heik fhemet.
+.d ma ba2dar abo3od 3an ahli.
+.d+excitement,anxiety far7an kteer bas 5ayef mn el taghyeer.
+
+@ mixed
+x شو أختار M ولا N for a remote career؟
+a شو كان الـ minimum entry score لتخصص M بـU؟
+p كم بكون الـ starting salary لو اشتغلت J؟
+u في student support services داخل U؟
+f بدي أعرف الـ total tuition fees لدراسة M لسنة كاملة؟
+s كيف أقدم على need-based scholarship في U؟
+r كـJ شو لازم أحط بالـ work portfolio؟
+c كيف أعمل career switch من M لمجال I؟
+l وين بلاقي international students office في U؟
+m هل في group projects كتير بخطة M؟
+o مين عنده summer internships بقطاع I في C؟
+p بيفرق الراتب لو عقد J كان part time؟
+r شو أهم soft skills لحدا ناوي يفوت على I؟
+o خريج M عنده فرصة بشغل entry level برّا البلد؟
+s في full funding لطلاب D في P؟
+m!ابعتلي الـ course list لتخصص M.
+z!ذكّرني أعمل backup للصور.
+z بتعرف وين حطيت الـ car keys؟
+.g Hi everyone، يعطيكم العافية.
+.t+gratitude شكراً عالتوضيح، it really helped me.
+.b Sorry إذا عم أعيد نفس الفكرة.
+.d+confusion قرأت كذا دليل ولسه I'm lost.
+.d+anxiety خايفة من القرار خصوصاً مع ضغط الـ deadlines.
+.d عندي دوام مسائي وبدرس online حالياً.
+.d+excitement,anxiety متحمسة للتجربة بس I'm nervous about the cost.
+.h+frustration تعبت من الـ application portal كل مرة بيعلّق.
+.d I graduate in June وبحاول أرتّب أموري.
+.k أوكي، now I get it.
+.d حابة ضل قريبة من أهلي for now.
+.d+sadness انقهرت لما وصلني الـ rejection email.
+
+@ unknown
+x بين تخصص M وتخصص N، مين فيهم بيفتح باب للمشاريع الصغيرة؟
+a إذا حطيت M رغبة أولى، شو أدنى علامة مطلوبة؟
+p الراتب تبع J بC كيف بيتغير مع سنين الخبرة؟
+u شو التسهيلات اللي بتعطيها U للطلاب اللي بيشتغلوا؟
+f بتفرق كلفة دراسة M بين الصيفي والفصل العادي؟
+s متى بينفتح باب المنح لطلاب U الجدد؟
+r في اختبار عملي قبل التعيين بوظيفة J؟
+c كيف ممكن أرتب أول سنة إلي بمشوار I؟
+l عنوان U اللي على الخريطة لأي فرع برجع؟
+m وين بلاقي توصيف مواد M بالتفصيل؟
+o إذا ما عندي سيارة في فرص قريبة من C بمجال I؟
+x مين شغله فيه تعامل مع الناس أكتر، J ولا H؟
+f كم مقدم لازم أدفع لحجز مقعد في U؟
+s شو بتغطي منح D غير رسوم الدراسة؟
+r شو المهارات اللي بيدققوا عليها بشركات I؟
+c!ساعدني أحط خطة أوصل فيها لشغل J من البيت.
+z!ضبّط لي موعد عند الحلاق بعد المحاضرة.
+z شو في أفلام جديدة عالسينما؟
+.g أهلا بفريق المساعدة.
+.t+gratitude شكراً من القلب على هالمعلومات.
+.b سامحوني إذا سؤالي مو واضح.
+.d+confusion ما فهمت شو الصح بعد آخر جواب.
+.d+anxiety خايفة إني ما أقدر أكمّل للآخر.
+.d بفكر آخد سنة استراحة قبل الجامعة.
+.d عندي مسؤوليات بالبيت بعد الساعة أربعة.
+.d+excitement كتير متشوقة إني أخوض هالتجربة.
+.h+frustration صراحة تعبت وأنا بدور بنفس الدائرة.
+.d لسه ما حسمت وين رح أسكن.
+.k تمام وصلت، هيك أوضح.
+.d+gratitude,anxiety ممنونة كتير بس لسه قلقة من اللي جاي.

@@ -1,0 +1,6 @@
+# Preserve the byte-level integrity of the local model reference and replay table.
+experiments/phase7/references.json -text whitespace=cr-at-eol
+reports/submission/RESULTS.md -text
+src/models/local_assets.json -text
+*.pdf binary
+*.png binary

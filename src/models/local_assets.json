@@ -1,0 +1,35 @@
+{
+  "status": "Experimental / Weakly Supervised / Not Approved",
+  "sources": {
+    "marbert": {
+      "id": "UBC-NLP/MARBERT",
+      "revision": "88e1fa192dd723cf0b3563500aec46209762eb22",
+      "license": "No explicit grant found. Frozen project checkpoint only. No redistribution."
+    },
+    "emotion": {
+      "id": "AnasAlokla/multilingual_go_emotions_V1.2",
+      "revision": "edcd30de498a9a09d4217accada8f0ca169646fa",
+      "license": "MIT (publisher card)"
+    },
+    "fasttext": {
+      "id": "lid.176.bin",
+      "url": "https://fasttext.cc/docs/en/language-identification.html",
+      "license": "CC BY-SA 3.0"
+    }
+  },
+  "sha256": {
+    "emotion/config.json": "5a01b26c5fe8eaeb5d30689f53f21421d7f6b8d9da45dbfd587e73f378f1e515",
+    "emotion/emotion_config.json": "e647243d8207c5d53ab21cd7597527196724226a074dff69a9a468baec7ee1c7",
+    "emotion/model.safetensors": "3b3cc129432bd06acb706e65b29e0a70507039f839b6dc6d477c62848c6dfb31",
+    "emotion/special_tokens_map.json": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a",
+    "emotion/tokenizer_config.json": "470cff6e0353b08e2a6e9b4f61729ecdc47ccb3ced335fa5520e9ce334572d59",
+    "emotion/vocab.txt": "fe0fda7c425b48c516fc8f160d594c8022a0808447475c1a7c6d6479763f310c",
+    "fasttext/lid.176.bin": "7e69ec5451bc261cc7844e49e4792a85d7f09c06789ec800fc4a44aec362764e",
+    "marbert/config.json": "cd2a25895e0e243e5475e241db2a61f5721b4b380ea175e9cafcbf4f0359b1f1",
+    "marbert/pytorch_model.bin": "801862ace5fc9e6b135b19476dbda5c7de1e8673b5b9d55db08d79e2c30b9dca",
+    "marbert/special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+    "marbert/tokenizer_config.json": "16c98e576cebd77e6ea1c16ef01fc839af38606bbbb8dcc769b9a50f328ac54b",
+    "marbert/vocab.txt": "4cbe17fdb035ba4afb5eb9889657b0f9895e2c6bd26574409cf9f8bdf75e2542"
+  },
+  "references": "bbca8f3532ff5332f3625b3b6e904d8443d2fa4e82822e016b5d8379634bc0e2"
+}

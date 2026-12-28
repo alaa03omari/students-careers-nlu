@@ -25,6 +25,7 @@ from src.api.inference import (
 from src.data.normalization import normalize_text
 from src.evaluation.compare_intents import (
     EXPECTED_COUNT,
+    REMEDIATION_COUNT,
     LABELS,
     MODEL_FILES,
     RUN_NAME,
@@ -49,10 +50,14 @@ CODE_FILES = (
 )
 
 
-def load_evaluation_inputs():
-    records, info, examples, train_hash, provenance = few_shot.load_few_shot_inputs()
-    if len(records) != EXPECTED_COUNT or [record.id for record in records] != info["record_ids"]:
-        raise ValueError("Expected the same ordered 251 validation records")
+def load_evaluation_inputs(*, use_remediation=False):
+    records, info, examples, train_hash, provenance = (
+        few_shot.load_few_shot_inputs(use_remediation=True)
+        if use_remediation else few_shot.load_few_shot_inputs()
+    )
+    count = REMEDIATION_COUNT if use_remediation else EXPECTED_COUNT
+    if len(records) != count or [record.id for record in records] != info["record_ids"]:
+        raise ValueError(f"Expected the same ordered {count} validation records")
     if any(record.split.value != "validation" for record in records):
         raise ValueError("Only validation records may be evaluated")
     return records, info, examples, train_hash, provenance
@@ -220,6 +225,7 @@ def _safe_error_analysis(row, slots_supported):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check-inputs", action="store_true", help="Validate inputs without inference or Ollama")
+    parser.add_argument("--use-remediation", action="store_true", help="Evaluate the verified experimental remediation subset")
     parser.add_argument("--run-name", help="New unified report directory name")
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     args = parser.parse_args(argv)
@@ -227,15 +233,25 @@ def main(argv=None):
         not args.run_name or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", args.run_name)
     ):
         parser.error("A safe, new --run-name is required")
-    records, info, examples, train_hash, provenance = load_evaluation_inputs()
+    records, info, examples, train_hash, provenance = (
+        load_evaluation_inputs(use_remediation=True) if args.use_remediation else load_evaluation_inputs()
+    )
     checkpoints = checkpoint_identity(info)
     source_hashes = code_hashes()
     if args.check_inputs:
-        print(json.dumps({
+        summary = {
             "metrics_scope": EXPERIMENTAL_SCOPE, "record_count": len(records),
             "validation_sha256": info["validation_sha256"], "train_sha256": train_hash,
             "checkpoints": checkpoints, "demonstration_ids": [record.id for record in examples],
-        }, ensure_ascii=False, indent=2))
+        }
+        if args.use_remediation:
+            summary.update({
+                key: info[key] for key in (
+                    "validation_count", "original_validation_sha256", "original_validation_count",
+                    "remediation_status", "validation_limitations",
+                )
+            })
+        print(json.dumps(summary, ensure_ascii=False, indent=2))
         return 0
     output = Path(ROOT).resolve() / "reports" / "unified_evaluation" / args.run_name
     if output.resolve() != output or output.exists():
@@ -300,7 +316,7 @@ def main(argv=None):
     validate_paired_rows(records, results)
     if _ollama_identity() != ollama_info:
         raise RuntimeError("Ollama model changed during evaluation")
-    final_inputs = load_evaluation_inputs()
+    final_inputs = load_evaluation_inputs(use_remediation=True) if args.use_remediation else load_evaluation_inputs()
     if final_inputs != (records, info, examples, train_hash, provenance):
         raise RuntimeError("Validation or demonstration inputs changed during evaluation")
     if checkpoint_identity(info) != checkpoints or code_hashes() != source_hashes:

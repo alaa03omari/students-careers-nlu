@@ -1,5 +1,4 @@
 import json
-from enum import Enum
 from pathlib import Path
 from os import PathLike
 
@@ -14,48 +13,14 @@ from pydantic import (
 
 if __package__:
     from .normalization import normalize_text
+    from .taxonomy import IntentType, LanguageType, SlotType, SplitType
 else:
     from normalization import normalize_text
+    from taxonomy import IntentType, LanguageType, SlotType, SplitType
 
 # For collecting statistics about the dataset
 from collections import Counter
 
-
-class SlotType(str, Enum):
-    MAJOR = "major"
-    UNIVERSITY = "university"
-    CITY = "city"
-    JOB_TITLE = "job_title"
-    DEGREE_LEVEL = "degree_level"
-    ADMISSION_YEAR = "admission_year"
-    COUNTRY = "country"
-    INDUSTRY = "industry"
-
-class IntentType(str, Enum):
-    COMPARE_PATHS = "compare_paths"
-    ASK_ADMISSION_SCORE = "ask_admission_score"
-    ASK_SALARY = "ask_salary"
-    ASK_UNIVERSITY_INFO = "ask_university_info"
-    ASK_TUITION_FEES = "ask_tuition_fees"
-    ASK_SCHOLARSHIP = "ask_scholarship"
-    ASK_JOB_REQUIREMENTS = "ask_job_requirements"
-    ASK_CAREER_PATH = "ask_career_path"
-    ASK_UNIVERSITY_LOCATION = "ask_university_location"
-    ASK_MAJOR_COURSES = "ask_major_courses"
-    ASK_JOB_OPPORTUNITIES = "ask_job_opportunities"
-    OUT_OF_SCOPE = "out_of_scope"
-
-class SplitType(str, Enum):
-    TRAIN = "train"
-    VALIDATION = "validation"
-    TEST = "test"
-
-class LanguageType(str, Enum):
-    JORDANIAN_ARABIC = "jordanian_arabic"
-    FORMAL_ARABIC = "formal_arabic"
-    CODE_SWITCHING = "code_switching"
-    ARABIZI = "arabizi"
-    ENGLISH = "english"
 
 class Slot(BaseModel):
 

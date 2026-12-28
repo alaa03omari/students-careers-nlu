@@ -1,0 +1,139 @@
+{
+  "counts": {
+    "messages": 2016,
+    "segments": 3647,
+    "slots": 3263,
+    "comparisons": 263,
+    "multi_segment": 1363,
+    "multi_request": 780,
+    "repeated_intent": 17,
+    "multi_emotion": 85,
+    "long_120": 392,
+    "no_request": 269,
+    "imported_candidate": 7,
+    "generated_candidate": 2009
+  },
+  "distribution": {
+    "intent": {
+      "ask_job_opportunities": 269,
+      "out_of_scope": 63,
+      "no_task": 1120,
+      "compare_paths": 263,
+      "ask_admission_score": 195,
+      "ask_salary": 218,
+      "ask_university_info": 203,
+      "ask_tuition_fees": 246,
+      "ask_scholarship": 230,
+      "ask_job_requirements": 231,
+      "ask_career_path": 201,
+      "ask_university_location": 185,
+      "ask_major_courses": 223
+    },
+    "dialogue_act": {
+      "request": 275,
+      "statement": 581,
+      "question": 2252,
+      "clarification_request": 4,
+      "correction": 16,
+      "disagreement": 19,
+      "confirmation": 16,
+      "farewell": 4,
+      "greeting": 95,
+      "thanks": 114,
+      "apology": 101,
+      "complaint": 112,
+      "acknowledgment": 58
+    },
+    "language": {
+      "arabic": 1474,
+      "english": 322,
+      "mixed": 220
+    },
+    "dialect": {
+      "unknown": 909,
+      "msa": 324,
+      "jordanian": 50,
+      "palestinian": 41,
+      "syrian": 58,
+      "lebanese": 56,
+      "egyptian": 112,
+      "saudi": 67,
+      "iraqi": 77,
+      "not_applicable": 322
+    },
+    "script_style": {
+      "arabic_script": 1254,
+      "latin_script": 542,
+      "mixed_arabic_latin": 220
+    },
+    "orthography": {
+      "informal_arabic": 929,
+      "standard_arabic": 325,
+      "standard_english": 322,
+      "arabizi": 220,
+      "mixed": 220
+    },
+    "emotion": {
+      "unknown": 3,
+      "neutral": 1410,
+      "gratitude": 130,
+      "confusion": 98,
+      "anxiety": 191,
+      "excitement": 113,
+      "frustration": 86,
+      "sadness": 37,
+      "anger": 26,
+      "satisfaction": 7
+    },
+    "slot": {
+      "university": 684,
+      "major": 1116,
+      "industry": 390,
+      "admission_year": 79,
+      "job_title": 594,
+      "city": 206,
+      "degree_level": 98,
+      "country": 96
+    },
+    "source": {
+      "AmazonScience/massive": 7,
+      "internal": 2009
+    }
+  },
+  "splits": {
+    "train": {
+      "messages": 1411,
+      "segments": 2559,
+      "slots": 2345
+    },
+    "validation": {
+      "messages": 302,
+      "segments": 543,
+      "slots": 462
+    },
+    "test": {
+      "messages": 303,
+      "segments": 545,
+      "slots": 456
+    }
+  },
+  "groups": 25,
+  "distinct_prior": 1553,
+  "distinct_forms": 2016,
+  "shared_groups": 0,
+  "shared_segment_templates": 0,
+  "near_duplicates": 0,
+  "duplicates": 0,
+  "human_reviewed": 0,
+  "approved": 0,
+  "release": "pending_review",
+  "excluded_proposals": {
+    "masked": 56,
+    "raw": 4
+  },
+  "sha256": {
+    "train": "ce59ab0bac4bd7e91e1d915e7a78ea61cc673b92026621149949a69ca6500c65",
+    "validation": "0f29846f706552eb39f681f1a8be6084e922538d1a343081d9bfd2e1d1e181da",
+    "test": "6820054613cce9305740dfb1cf0a378eb6047de7d976ea5c908fd0175ec5dcb3"
+  }
+}

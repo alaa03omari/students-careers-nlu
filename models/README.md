@@ -1,5 +1,25 @@
 # Model assets
 
+## Local inference
+
+The workstation runs PyTorch on CPU. Restore only authorized local copies. A model ID alone cannot recreate a fine-tuned checkpoint. No model weights are redistributed.
+
+| Component | Source and provenance | Expected local assets |
+|---|---|---|
+| MARBERT | [UBC-NLP/MARBERT](https://huggingface.co/UBC-NLP/MARBERT) at `88e1fa192dd723cf0b3563500aec46209762eb22`. Redistribution unresolved. | Tokenizer and config in `models/stack/marbert`. Restore the trained safetensors file at the exact `C-42` path in [references](../experiments/phase7/references.json). |
+| AraBERT | [aubmindlab/bert-base-arabertv02](https://huggingface.co/aubmindlab/bert-base-arabertv02). No checkpoint redistribution assumed. | Restore `models/arabert/experimental_weak/weak-full-seed42-cuda-01` with `intent/epoch-003` and `slot/epoch-002`, including tokenizers, configs and weights. |
+| Emotion | [AnasAlokla/multilingual_go_emotions_V1.2](https://huggingface.co/AnasAlokla/multilingual_go_emotions_V1.2) at `edcd30de498a9a09d4217accada8f0ca169646fa`. Publisher card lists MIT. | `models/stack/emotion`, including classifier, label map and tokenizer. Experimental message-level output. |
+| Language | [fastText language identification](https://fasttext.cc/docs/en/language-identification.html), CC BY-SA 3.0 | `models/stack/fasttext/lid.176.bin` |
+| Qwen | [Ollama qwen3.5:4b](https://ollama.com/library/qwen3.5:4b), Apache 2.0 on the model page. Local ID prefix `d8b0f5e9760c`. | Run Ollama locally on port 11434 and check `ollama list`. If missing, install separately using `ollama pull qwen3.5:4b`. A tag may change. |
+
+See the [asset inventory](../src/models/local_assets.json) for SHA-256 digests. The loader verifies the selected MARBERT weights, configuration and tokenizer before use. The original upstream base weights are unnecessary for inference. Missing auxiliary models produce explicit warnings. To check the main reference, run `python -B -c "from src.models.local_stack import reference; print(reference()[0])"` in the prepared environment.
+
+## Dataset attribution
+
+The seven verbatim ar-SA training utterances in [the candidate builder](../src/data/careers/build.py) come from [AmazonScience/massive](https://huggingface.co/datasets/AmazonScience/massive), © Amazon.com, Inc. or its affiliates, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The text is unchanged. Project labels are new, unapproved proposals. The recorded revision is `ed58ac423a2f4121720918bf5301577edce4ffd3` and the card revision is `ff6bd8e4b27c3543e4f8fe2108f32bb95a6f8740`. No imported examples enter the MARBERT development evaluation. No endorsement is implied.
+
+## Historical training workflow
+
 Model weights and tokenizers are not included in this repository. No trained
 project checkpoints are hosted by this project. The upstream pretrained encoder
 is `aubmindlab/bert-base-arabertv02`, pinned by the training code to revision

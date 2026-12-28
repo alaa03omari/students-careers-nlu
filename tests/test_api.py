@@ -13,7 +13,10 @@ import torch
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-from src.api.inference import AraBertInference, InvalidInputError, ModelParser, decode_slots, slot_checkpoint_labels
+from src.api.inference import (
+    AraBertInference, InvalidInputError, ModelParser, decode_slots,
+    decode_slots_orphan_i_as_o_experimental, slot_checkpoint_labels,
+)
 from src.api.main import app
 from src.api.qwen import (
     OffsetDiagnostic, QwenErrorCategory, QwenInvalidResponse, QwenPrediction, QwenUnavailable,
@@ -128,6 +131,66 @@ class ApiTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             decode_slots("a", ["B-major"], [(0, 2)])
 
+    def test_experimental_orphan_policy_uses_original_bio_sequence(self):
+        cases = [
+            (["O", "I-major", "O"], []),
+            (["B-city", "I-major", "O"], [
+                {"name": "city", "value": "a", "start": 0, "end": 1},
+            ]),
+            (["B-city", "I-city", "I-major"], [
+                {"name": "city", "value": "a b", "start": 0, "end": 3},
+            ]),
+            (["B-major", "I-major", "O"], [
+                {"name": "major", "value": "a b", "start": 0, "end": 3},
+            ]),
+            (["B-major", "I-major", "I-major"], [
+                {"name": "major", "value": "a b c", "start": 0, "end": 5},
+            ]),
+            (["O", "I-major", "I-major"], [
+                {"name": "major", "value": "c", "start": 4, "end": 5},
+            ]),
+        ]
+        offsets = [(0, 1), (2, 3), (4, 5)]
+        for tags, expected in cases:
+            with self.subTest(tags=tags):
+                original_tags = tags.copy()
+                self.assertEqual(decode_slots_orphan_i_as_o_experimental("a b c", tags, offsets), expected)
+                self.assertEqual(tags, original_tags)
+
+    def test_experimental_orphan_policy_ignores_special_tokens_and_padding(self):
+        offsets = [(0, 0), (0, 1), (0, 0), (2, 3), (0, 0), (0, 0)]
+        tags = ["I-city", "B-major", "O", "I-major", "I-city", "I-city"]
+        self.assertEqual(decode_slots_orphan_i_as_o_experimental("a b", tags, offsets), [
+            {"name": "major", "value": "a b", "start": 0, "end": 3},
+        ])
+        self.assertEqual(decode_slots_orphan_i_as_o_experimental(
+            "a", ["B-major", "I-major", "O"], [(0, 0), (0, 1), (0, 0)],
+        ), [])
+
+    def test_experimental_orphan_policy_preserves_attached_conjunction_boundary(self):
+        text = "وDigital"
+        offsets = [(0, 1), (1, 4), (4, 8)]
+        tags = ["O", "B-major", "I-major"]
+        expected = [{"name": "major", "value": "Digital", "start": 1, "end": 8}]
+        self.assertEqual(decode_slots_orphan_i_as_o_experimental(text, tags, offsets), expected)
+        self.assertEqual(decode_slots(text, tags, offsets), expected)
+
+    def test_experimental_policy_does_not_change_default_and_checks_inputs(self):
+        tags = ["O", "I-major"]
+        offsets = [(0, 1), (2, 3)]
+        self.assertEqual(decode_slots("a b", tags, offsets), [
+            {"name": "major", "value": "b", "start": 2, "end": 3},
+        ])
+        self.assertEqual(decode_slots_orphan_i_as_o_experimental("a b", tags, offsets), [])
+        for invalid_tags, invalid_offsets in (
+            (["O"], []),
+            (["B-major"], [(0, 2)]),
+            (["invalid"], [(0, 1)]),
+        ):
+            with self.subTest(tags=invalid_tags, offsets=invalid_offsets):
+                with self.assertRaises(ValueError):
+                    decode_slots_orphan_i_as_o_experimental("a", invalid_tags, invalid_offsets)
+
     def test_normalization_and_offsets_use_normalized_text(self):
         result = service().predict("  أَحمد   يريد  هندسة البرمجيات  ")
         self.assertEqual(result["normalized_text"], "احمد يريد هندسة البرمجيات")
@@ -217,9 +280,11 @@ class ApiTests(unittest.TestCase):
 
     def test_startup_failure_and_unready_endpoints(self):
         with patch("src.api.main.AraBertInference.load", side_effect=FileNotFoundError("missing checkpoint")):
-            with self.assertRaisesRegex(FileNotFoundError, "missing checkpoint"):
-                with TestClient(app):
-                    pass
+            with TestClient(app) as degraded:
+                self.assertEqual(degraded.get("/health").json()["status"], "degraded")
+                self.assertEqual(degraded.post("/predict", json={"text":"hello"}).status_code, 503)
+                failed = degraded.post("/analyze", json={"text":"hello", "model":"arabert"})
+                self.assertEqual(failed.json()["results"][0]["error"], "asset_unavailable")
         client = TestClient(app)
         self.addCleanup(client.close)
         self.assertEqual(client.get("/health").status_code, 503)

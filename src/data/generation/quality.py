@@ -5,9 +5,8 @@ from .config import (
     INTENTS,
     SLOTS,
     LANGUAGE_COUNTS,
-    DATASET_PATH,
-    DRAFTS_PATH,
 )
+from .ordinary_sources import ordinary_source_paths
 from ..normalization import normalize_text
 
 ARABIZI_MARKERS = {
@@ -209,14 +208,11 @@ def validate_direct_comparison(text: str) -> list[str]:
     return errors
 
 def load_existing_messages() -> set[str]:
-    """Load messages from the dataset and previous generated drafts."""
+    """Load messages only from independently provisioned non-test sources."""
 
     existing_messages = set()
 
-    for file_path in (DATASET_PATH, DRAFTS_PATH):
-        if not file_path.exists():
-            continue
-
+    for file_path, _ in ordinary_source_paths():
         with file_path.open("r", encoding="utf-8") as file:
             for line_number, line in enumerate(file, start=1):
                 if not line.strip():
@@ -235,14 +231,23 @@ def load_existing_messages() -> set[str]:
                         f"line {line_number}: expected an object."
                     )
 
+                split = record.get("split")
+                if not isinstance(split, str) or split not in {"train", "validation"}:
+                    raise ValueError(
+                        f"Unsupported split in {file_path}, line {line_number}"
+                    )
+
                 message = (
                     record.get("normalized_text")
                     or record.get("text")
                 )
 
-                if isinstance(message, str) and message.strip():
-                    normalized = normalize_text(message).casefold()
-                    existing_messages.add(normalized)
+                if not isinstance(message, str) or not message.strip():
+                    raise ValueError(
+                        f"Missing message in {file_path}, line {line_number}"
+                    )
+                normalized = normalize_text(message).casefold()
+                existing_messages.add(normalized)
 
     return existing_messages
 
