@@ -6,12 +6,14 @@ import * as api from './api'
 
 vi.mock('./api', async (importOriginal) => {
   const actual = await importOriginal<typeof import('./api')>()
-  return { ...actual, getHealth: vi.fn(), compare: vi.fn() }
+  return { ...actual, getHealth: vi.fn(), compare: vi.fn(), getEvidence: vi.fn(), projectOriginalSlots: vi.fn() }
 })
 
 beforeEach(() => {
   vi.resetAllMocks()
   vi.mocked(api.getHealth).mockResolvedValue({ status: 'ready', device: 'cpu', disclaimer: 'experimental' })
+  vi.mocked(api.getEvidence).mockRejectedValue(new api.ApiError(503, 'unavailable'))
+  vi.mocked(api.projectOriginalSlots).mockResolvedValue([null])
 })
 afterEach(cleanup)
 
@@ -128,5 +130,64 @@ describe('analysis workspace', () => {
     expect(screen.getByText('المقارنة غير مكتملة؛ تحقّق من حالة كل نموذج.')).toBeTruthy()
     expect(screen.getByRole('alert').textContent).toContain('نتيجة غير صالحة')
     expect(screen.queryByText('النية: متفقة')).toBeNull()
+  })
+
+  it('displays verified original spans and clears old results when input changes', async () => {
+    const user = userEvent.setup()
+    vi.mocked(api.compare).mockResolvedValue({
+      normalized_text: '🎓 هندسة', disclaimer: 'experimental',
+      results: [{ model: 'arabert', status: 'success', latency_ms: 2, error: null, prediction: {
+        normalized_text: '🎓 هندسة', intent: 'ask_major_courses',
+        slots: [{ name: 'major', value: 'هندسة', start: 2, end: 7 }], disclaimer: 'experimental',
+      } }],
+    })
+    vi.mocked(api.projectOriginalSlots).mockResolvedValue([{ value: 'هندسة', start: 4, end: 9 }])
+    render(<App />)
+    const input = screen.getByRole('textbox', { name: 'نص السؤال' })
+    await user.type(input, '🎓   هندسة')
+    await user.click(screen.getByRole('button', { name: /حلّل السؤال/ }))
+    expect(await screen.findByText('normalized [2, 7)')).toBeTruthy()
+    expect(screen.getByText('[4, 9)')).toBeTruthy()
+    await user.type(input, '؟')
+    expect(screen.queryByText('normalized [2, 7)')).toBeNull()
+  })
+
+  it('keeps normalized slots and explains when original projection fails', async () => {
+    const user = userEvent.setup()
+    vi.mocked(api.compare).mockResolvedValue({
+      normalized_text: 'هندسة', disclaimer: 'experimental',
+      results: [{ model: 'arabert', status: 'success', latency_ms: 2, error: null, prediction: {
+        normalized_text: 'هندسة', intent: 'ask_major_courses',
+        slots: [{ name: 'major', value: 'هندسة', start: 0, end: 5 }], disclaimer: 'experimental',
+      } }],
+    })
+    vi.mocked(api.projectOriginalSlots).mockRejectedValue(new api.ApiError(503, 'unavailable'))
+    render(<App />)
+    await user.type(screen.getByRole('textbox', { name: 'نص السؤال' }), 'هندسة')
+    await user.click(screen.getByRole('button', { name: /حلّل السؤال/ }))
+    expect(await screen.findByText('normalized [0, 5)')).toBeTruthy()
+    expect(screen.getByText('موضع النص الأصلي غير متاح بثقة')).toBeTruthy()
+    expect(screen.getByText(/تعذّر الاتصال بخدمة ربط حدود النص الأصلي/)).toBeTruthy()
+  })
+
+  it('distinguishes unavailable held-out evaluation from historical evidence', async () => {
+    const metrics = {
+      intent_accuracy: 0.5, slot_precision: 0.4, slot_recall: 0.3, slot_f1: 0.34,
+      full_message_accuracy: 0.2, oos_recall: 0.1, latency_p50_ms: 5, latency_p95_ms: 10,
+      failure_count: 2, slot_counts: { true_positives: 2, false_positives: 3, false_negatives: 4 },
+    }
+    const distribution = { count: 2, intent: { out_of_scope: 2 }, language: { arabizi: 2 } }
+    vi.mocked(api.getEvidence).mockResolvedValue({
+      report_id: 'historical-report', report_source: 'report.json', manifest_source: 'manifest.json',
+      validation_sha256: 'hash', record_count: 2, arabert_device: 'cpu',
+      systems: { arabert: metrics, qwen_zero_shot: metrics },
+      distributions: { train: distribution, validation: distribution, test: distribution },
+    })
+    render(<App />)
+    expect(screen.getByText('Held-out human test: Not evaluated')).toBeTruthy()
+    expect(await screen.findByText('historical-report')).toBeTruthy()
+    expect(screen.getByText(/لا الحدود الدقيقة/)).toBeTruthy()
+    expect(screen.getAllByText('50.00%')).toHaveLength(2)
+    expect(screen.getByText(/ليست نتائج حية/)).toBeTruthy()
   })
 })

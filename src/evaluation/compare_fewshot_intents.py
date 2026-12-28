@@ -94,16 +94,18 @@ def training_provenance(root, examples, expected_hash):
     return selected
 
 
-def load_few_shot_inputs(root=ROOT):
-    validation, info = load_inputs(root)
+def load_few_shot_inputs(root=ROOT, *, use_remediation=False):
+    validation, info = load_inputs(root, use_remediation=True) if use_remediation else load_inputs(root)
     records, data_info = load_weak_candidate(root)
     if (
         info["manifest_sha256"] != data_info["manifest_sha256"]
-        or info["validation_sha256"] != data_info["input_sha256"]["validation.jsonl"]
+        or info.get("original_validation_sha256", info["validation_sha256"])
+        != data_info["input_sha256"]["validation.jsonl"]
         or info["provenance_sha256"] != data_info["input_sha256"]["provenance.jsonl"]
     ):
         raise RuntimeError("Training and validation inputs changed during preflight")
-    if [record.id for record in records if record.split.value == "validation"] != info["record_ids"]:
+    excluded = set(info["quarantined_ids"]) if use_remediation else set()
+    if [record.id for record in records if record.split.value == "validation" and record.id not in excluded] != info["record_ids"]:
         raise ValueError("Validation records differ between input loads")
     examples = select_examples(records, validation)
     provenance = training_provenance(root, examples, info["provenance_sha256"])
@@ -168,9 +170,12 @@ def few_shot_metrics(results):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check-inputs", action="store_true", help="Validate inputs without inference")
+    parser.add_argument("--use-remediation", action="store_true", help="Evaluate the verified experimental remediation subset")
     parser.add_argument("--run-name", help="New report directory name beginning with fewshot-")
     args = parser.parse_args(argv)
-    validation, info, examples, train_hash, provenance = load_few_shot_inputs()
+    validation, info, examples, train_hash, provenance = (
+        load_few_shot_inputs(use_remediation=True) if args.use_remediation else load_few_shot_inputs()
+    )
     demonstrations = [
         {
             "id": record.id, "split": record.split.value, "language": record.language.value,
@@ -180,11 +185,19 @@ def main(argv=None):
         for record in examples
     ]
     if args.check_inputs:
-        print(json.dumps({
+        summary = {
             "track": TRACK, "metrics_scope": EXPERIMENTAL_SCOPE,
             "validation_sha256": info["validation_sha256"], "train_sha256": train_hash,
             "demonstrations": demonstrations,
-        }, ensure_ascii=False, indent=2))
+        }
+        if args.use_remediation:
+            summary.update({
+                key: info[key] for key in (
+                    "validation_count", "original_validation_sha256", "original_validation_count",
+                    "remediation_status", "validation_limitations",
+                )
+            })
+        print(json.dumps(summary, ensure_ascii=False, indent=2))
         return 0
     if not args.run_name or not re.fullmatch(r"fewshot-[A-Za-z0-9][A-Za-z0-9_.-]*", args.run_name):
         parser.error("A safe, new --run-name beginning with fewshot- is required")
@@ -218,7 +231,9 @@ def main(argv=None):
     results = evaluate_records(validation, predict)
     if _ollama_identity() != ollama_info:
         raise RuntimeError("Ollama model changed during evaluation")
-    final_validation, final_info, final_examples, final_train_hash, final_provenance = load_few_shot_inputs()
+    final_validation, final_info, final_examples, final_train_hash, final_provenance = (
+        load_few_shot_inputs(use_remediation=True) if args.use_remediation else load_few_shot_inputs()
+    )
     if (
         final_info != info or final_train_hash != train_hash
         or final_validation != validation or final_examples != examples or final_provenance != provenance

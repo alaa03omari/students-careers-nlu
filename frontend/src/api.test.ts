@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { ApiError, compare, getHealth, predict } from './api'
+import { ApiError, compare, getEvidence, getHealth, predict, projectOriginalSlots } from './api'
 
 afterEach(() => vi.unstubAllGlobals())
 
@@ -68,5 +68,25 @@ describe('backend API', () => {
       body: JSON.stringify({ text: '🎓 هندسة', model: 'both' }),
     }))
     await expect(compare('🎓 هندسة', 'arabert')).rejects.toThrow('غير متطابقة')
+  })
+
+  it('validates original Unicode offsets returned by the projection endpoint', async () => {
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(response({ slots: [{ start: 4, end: 9, value: 'هندسة' }] }))
+      .mockResolvedValueOnce(response({ slots: [{ start: 1, end: 6, value: 'هندسة' }] }))
+    vi.stubGlobal('fetch', fetchMock)
+    const slots = [{ name: 'major', value: 'هندسة', start: 2, end: 7 }]
+    expect(await projectOriginalSlots('🎓   هندسة', '🎓 هندسة', slots)).toEqual([
+      { start: 4, end: 9, value: 'هندسة' },
+    ])
+    await expect(projectOriginalSlots('🎓   هندسة', '🎓 هندسة', slots)).rejects.toThrow('تعذّر التحقق')
+  })
+
+  it('rejects an incomplete evaluation report rather than displaying metrics', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response({
+      report_id: 'report', report_source: 'report.json', manifest_source: 'manifest.json',
+      validation_sha256: 'hash', record_count: 251, systems: {}, distributions: {},
+    })))
+    await expect(getEvidence()).rejects.toThrow('تقرير التقييم المسجل غير صالح')
   })
 })

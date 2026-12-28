@@ -6,11 +6,10 @@ from .config import (
     SPLIT_COUNTS,
     COMPARISON_COUNTS,
     COMPARISON_LANGUAGE_COUNTS,
-    DATASET_PATH,
-    DRAFTS_PATH,
     PROTECTED_TEST_PATH,
     TEST_MANIFEST_PATH,
 )
+from .ordinary_sources import ordinary_source_paths
 
 
 COMPARABLE_SLOTS = {"major", "job_title", "industry"}
@@ -79,9 +78,6 @@ def classify_comparison_type(record: dict) -> str:
 
 
 def _read_jsonl(path, source_name: str):
-    if not path.exists():
-        return
-
     with path.open("r", encoding="utf-8") as file:
         for line_number, line in enumerate(file, start=1):
             if not line.strip():
@@ -107,10 +103,7 @@ def load_existing_counts() -> Counter:
 
     counts = Counter()
 
-    for path, source_name in (
-        (DATASET_PATH, "approved"),
-        (DRAFTS_PATH, "draft"),
-    ):
+    for path, source_name in ordinary_source_paths():
         for record, line_number in _read_jsonl(path, source_name):
             required = ("intent", "language", "split")
 
@@ -141,16 +134,11 @@ def load_existing_counts() -> Counter:
 
             if (
                 not isinstance(split, str)
-                or split not in {"train", "validation", "test"}
+                or split not in {"train", "validation"}
             ):
                 raise ValueError(
                     f"Unsupported split in {source_name} record "
                     f"at line {line_number}: {split}"
-                )
-
-            if source_name == "draft" and split == "test":
-                raise ValueError(
-                    f"Draft line {line_number} belongs to protected test."
                 )
 
             key = (intent, language, split)
@@ -327,7 +315,6 @@ def calculate_test_set_status() -> dict:
 
 def print_generation_plan() -> None:
     plan = calculate_generation_plan()
-    test_status = calculate_test_set_status()
 
     total_missing = sum(item["missing"] for item in plan)
 
@@ -355,6 +342,10 @@ def print_generation_plan() -> None:
                 f"Missing: {item['missing']}"
             )
 
+
+def print_test_set_status() -> None:
+    """Separate, explicit evaluation reporting. Never called by the generation CLI."""
+    test_status = calculate_test_set_status()
     print("\nProtected Test Set:")
     print(f"Manifest status: {test_status['manifest_status']}")
     print(f"Target: {test_status['target']}")

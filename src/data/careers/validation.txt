@@ -1,0 +1,109 @@
+@ msa
+x ما الذي سأخسره وأكسبه إن انتقلت من M إلى N؟
+a هل نُشر الحد الأدنى لبرنامج M للعام Y؟
+p هل يصل دخل J في P إلى ضعف أجر المتدرب؟
+u ما الترتيبات التي تتخذها U لطلبة التبادل؟
+f أي رسوم في U يمكن استردادها عند الانسحاب؟
+s أيمكن الجمع بين منحة M والعمل المأجور؟
+r ما المؤهل الأدنى الذي يقبله سوق I؟
+c كيف أبني خبرة تؤهلني لاحقًا لمنصب J؟
+l أين أجد مدخل الزوار إلى U؟
+m في أي فصل يبدأ الجانب التطبيقي من M؟
+o ما المسميات الوظيفية التي أبحث عنها بشهادة M؟
+z!حوّل موعد تسليم البحث إلى تذكير أسبوعي.
+.d أمضيت السنة الماضية في برنامج تبادل.
+.t+gratitude أقدّر متابعتكم الدقيقة لما أرسلته.
+.h+frustration أرهقني البحث في أدلة قديمة.
+.b أعتذر عن إرسال الرسالة قبل اكتمالها.
+.d+anxiety,excitement أخشى صعوبة التأقلم وأتحمس للاستقلال.
+.d+confusion لا أدري كيف أفسر التباين بين النشرتين.
+.d+anxiety أخاف ألا يكفي الوقت المتبقي.
+.g أسعد الله أوقاتكم بكل خير.
+
+@ english
+x In a small town, would I have better prospects with M or N?
+a How competitive was entry into M at U in Y in terms of marks?
+p What is a realistic pay ceiling for a J in C?
+u Can visiting students join societies at U?
+f What would I owe U if I dropped one class halfway through?
+s!Help me find a scholarship that lets me study M abroad.
+r Is a professional licence mandatory for a J in P?
+c Which entry role leads most directly to a career in I?
+l What part of town is U in?
+m Do M students have to write a thesis or can they take extra classes?
+o Which companies run graduate schemes in I?
+z!Look up the tracking number for my book order.
+.d I'm heading back to school after caring for a parent.
+.t+gratitude Thanks for working through the details with me.
+.d+confusion Those two emails have me completely puzzled.
+.b My apologies for the duplicate message.
+.d+excitement,anxiety I can't wait to move, though the uncertainty scares me.
+.h+anger It makes me angry that nobody read my appeal.
+.d+anxiety I'm afraid the adjustment will be too much.
+.g Hello from a prospective student!
+
+@ jordanian
+x لو بدي أضل قريب عالدار شو أنسبلي، شغل J ولا H؟
+a بتعرفوا عَ كم سكّر تنافس M بـU؟
+p قديش بصفّي راتب J بعد الضمان؟
+u U فيها مصلى ومكتبة بتفتح المسا؟
+f قديش بدفع لو أعدت مادة بتخصص M؟
+s مين بعطي منح للي بدهم يدرسوا D برا؟
+r شو الأوراق اللي بلزموني عشان أقدم لشغل J؟
+c شو أعمل من هسا عشان ألاقي حالي بقطاع I بعدين؟
+l من دوار المدينة كيف بوصل على U؟
+m في مواد بقدر أنزلها بالصيفي إذا كنت M؟
+o شو وضع الشواغر لخريجين M بC هالأيام؟
+z!احجزلي طاولة لخمسة جنب الشباك.
+.d معي تلات شهور أجهز حالي.
+.b معلش بعثتلكم قبل ما أخلّص كتابة.
+.t+gratitude يسعدكم ما قصرتوا معي بالمرة.
+.h+frustration قرفت من كثر ما بلف عالفاضي.
+.d+confusion هسا جد مش فاهم وين الغلط بحساباتي.
+.d+excitement,anxiety ميت حماس أجرب بس خايف ما أزبط.
+.d+anxiety مش قادر أنام من كثر التفكير بالقرار.
+.g ينعاد عليكم بالخير يا رب.
+
+@ arabizi
+x shu ra2yak ben M w N iza ba7eb el 7esab?
+a b mo3adal 90 bade a3ref iza bfoot M?
+p adde byetla3 lal J bel sene b P?
+u U 3endon ta3leem 3an bo3d?
+f lazim adfa3 kel el 2est marra wa7de b U?
+s eza ra7 adros M fi men7a betghatti el sakan?
+r 2adde lazim 5ebra la mawdoo3 el shoghol ka J?
+c kif bna22el mn diraaset M la shoghol b I?
+l U 2areebe 3al ma7atta?
+m ay mawad b M fiya te6bee2 aktar?
+o meen byeshaghel 5erreejin M b C?
+z!b3atli sora lal ba7er.
+.d 3am fakker 2arreb 3a beit ahli.
+.d+anxiety 5ayef rou7 3al fade.
+.d+confusion sar 3andi labes bel ma3loumet.
+.t+gratitude merci kteer 3al shar7 el mfasal.
+.b seme7ni eza ktabet bser3a.
+.d+excitement,anxiety metshaw2a bas 3am 5af mn el mas2ouliyyi.
+.h+frustration 6ele3 rou7i w ana natr.
+.g ahlen bel kel!
+
+@ mixed
+x من ناحية work life balance مين أفضل J أو H؟
+a في published cutoffs للقبول في M السنة الماضية؟
+p شو الـ pay range لموظف J بعقد سنوي؟
+u هل U بتوفر flexible schedules للأمهات؟
+f في رسوم إضافية على الـ online classes في U؟
+s منح M بتحتاج personal statement؟
+r لو خبرتي كلها volunteer work بقدر أقدم لوظيفة J؟
+c كيف ببني career plan واضح بقطاع I؟
+l وين مبنى الـ student affairs تبع U؟
+m قديش في credit hours اختيارية بتخصص M؟
+o مين بعطي paid training لطلاب M في C؟
+z!أوقف إشعارات الـ group chat الليلة.
+.g Good morning للي موجودين.
+.d بحضّر لمرحلة جديدة بعد الـ gap year.
+.d+confusion مش مستوعبة التفاصيل بالـ student guide.
+.d+anxiety متوترة من اقتراب الـ deadline.
+.d+excitement,anxiety I'm excited بس خايفة من البعد عن أهلي.
+.h+frustration زهقت من error messages كل شوي.
+.t+gratitude شكراً كتير، you made my day.
+.b Sorry عالإزعاج بهالوقت.

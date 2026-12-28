@@ -1,0 +1,85 @@
+M هندسة الحاسوب|Computer Engineering|handaset el 7asoob
+M إدارة الأعمال|Business Administration|edaret el a3mal
+M التصميم الداخلي|Interior Design|tasmeem da5eli
+M الترجمة|Translation Studies|tarjameh
+M الصيدلة|Pharmacy|saydale
+M الهندسة المدنية|Civil Engineering|handase madaniye
+M الاقتصاد|Economics|e2tesad
+M علم النفس|Psychology|3elm el nafs
+M الأمن السيبراني|Cybersecurity|amn saybarani
+M هندسة الطاقة|Energy Engineering|handaset el 6a2a
+M التسويق الرقمي|Digital Marketing|taswee2 ra2ami
+M الإحصاء|Statistics|e7sa2
+M علوم الحاسوب|Computer Science|3oloom el 7asoob
+M المحاسبة|Accounting|mo7asabe
+M التربية الخاصة|Special Education|tarbiye 5assa
+M العلاج الطبيعي|Physiotherapy|3elaj 6abee3i
+M هندسة العمارة|Architecture|handaset 3emara
+M الرياضيات|Mathematics|riyadiyat
+M علم البيانات|Data Science|3elm el bayanat
+M الحقوق|Law|7o2oo2
+M التصميم الجرافيكي|Graphic Design|tasmeem grafeeki
+M هندسة البرمجيات|Software Engineering|handaset el barmajiyat
+M الإعلام|Media Studies|e3lam
+M اللغة الإنجليزية|English Literature|adab englizi
+U جامعة اليرموك|Yarmouk University|jam3et el Yarmouk
+U الجامعة الأردنية|the University of Jordan|el jam3a el ordoniye
+U جامعة القاهرة|Cairo University|jam3et el qahera
+U جامعة بيرزيت|Birzeit University|jam3et Birzeit
+U جامعة دمشق|Damascus University|jam3et Dimashq
+U جامعة النجاح الوطنية|An-Najah National University|jam3et el Naja7
+U جامعة بغداد|the University of Baghdad|jam3et Baghdad
+U الجامعة اللبنانية|the Lebanese University|el jam3a el lebneniye
+U جامعة الملك سعود|King Saud University|jam3et el malek so3ood
+U جامعة مؤتة|Mutah University|jam3et Mo2ta
+U جامعة الإسكندرية|Alexandria University|jam3et eskandariye
+J محلل بيانات|data analyst|mo7allel bayanat
+J مطور تطبيقات|mobile developer|mo6awwer ta6beeqat
+J محاسب|accountant|mo7aseb
+J مهندس موقع|site engineer|mohandes mawqe3
+J مصمم جرافيك|graphic designer|mosammem grafeek
+J فني مختبر|lab technician|fanni mo5tabar
+J باحث تسويق|market researcher|ba7eth taswee2
+J مدير مشاريع|project manager|modeer masharee3
+J أخصائي تغذية|nutritionist|a5essa2i taghziye
+J مترجم|translator|motarjem
+J مدقق مالي|auditor|moda2e2 mali
+J مهندس شبكات|network engineer|mohandes shabakat
+J مصور صحفي|photojournalist|mosawwer sa7afi
+J مبرمج|programmer|mobarmej
+I الطاقة المتجددة|renewable energy|el 6a2a el motajadide
+I السياحة|tourism|el siya7a
+I الصناعات الغذائية|food production|el sena3at el ghitha2iye
+I التكنولوجيا المالية|financial technology|el teknologia el maliye
+I الرعاية الصحية|healthcare|el re3aye el se7iye
+I التعليم|education|el ta3leem
+I الخدمات المصرفية|banking|el banook
+I النقل|transport|el na2el
+I الاتصالات|telecommunications|el etisalat
+I التجارة الإلكترونية|e-commerce|el tijara el elektroniyye
+C إربد|Irbid|Irbid
+C عمّان|Amman|3amman
+C جدة|Jeddah|Jeddah
+C رام الله|Ramallah|Ramallah
+C الرياض|Riyadh|Riyad
+C بيروت|Beirut|Beirut
+C القاهرة|Cairo|el qahera
+C الزرقاء|Zarqa|el zar2a
+C العقبة|Aqaba|el 3aqaba
+C الإسكندرية|Alexandria|eskandariye
+P الأردن|Jordan|el Ordon
+P لبنان|Lebanon|Lebnen
+P الإمارات|the UAE|el emarat
+P مصر|Egypt|masr
+P ألمانيا|Germany|almanya
+P كندا|Canada|kanada
+P قطر|Qatar|qa6ar
+P تركيا|Turkey|turkya
+D الماجستير|master's degree|el majesteir
+D الدكتوراه|doctorate|el doktora
+D البكالوريوس|bachelor's degree|el bakaloryos
+Y 2025|2025|2025
+Y 2024|2024|2024
+Y 2023|2023|2023
+Y 2022|2022|2022
+Y 2021|2021|2021

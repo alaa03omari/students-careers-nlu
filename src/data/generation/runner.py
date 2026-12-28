@@ -3,7 +3,7 @@ from .config import (
     INTENTS,
     GENERATION_BATCH_SIZE,
     REQUIRE_HUMAN_REVIEW,
-    DRAFTS_PATH,
+    GENERATION_DRAFTS_PATH,
 )
 from .manager import calculate_generation_plan
 from .generator import (
@@ -21,11 +21,6 @@ def run_generation(
     if REQUIRE_HUMAN_REVIEW is not True:
         raise RuntimeError(
             "Human review must remain enabled."
-        )
-
-    if not check_ollama_connection():
-        raise ConnectionError(
-            "Ollama is unavailable or configured model is missing."
         )
 
     selected_intents = selected_intents or INTENTS
@@ -52,6 +47,11 @@ def run_generation(
     if not tasks:
         print("No missing records for selected tasks.")
         return
+
+    if not check_ollama_connection():
+        raise ConnectionError(
+            "Ollama is unavailable or configured model is missing."
+        )
 
     print(f"Generation tasks selected: {len(tasks)}")
 
@@ -106,7 +106,7 @@ def run_generation(
             )
 
     print("\nGeneration run completed.")
-    print(f"Draft file: {DRAFTS_PATH}")
+    print(f"Draft file: {GENERATION_DRAFTS_PATH}")
     print("All generated records require human review.")
 
 

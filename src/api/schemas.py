@@ -16,7 +16,7 @@ DISCLAIMER = (
 class PredictionRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
 
-    text: str = Field(min_length=1)
+    text: str = Field(min_length=1, max_length=1500)
 
     @field_validator("text")
     @classmethod

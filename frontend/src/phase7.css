@@ -1,0 +1,29 @@
+.p7 {font-family:"Segoe UI",Tahoma,sans-serif;line-height:1.65;min-height:100vh}
+.p7 main {width:min(1330px,94%);padding-top:22px}
+.p7 h1 {margin:0;font-size:1.36rem}
+.p7 h2 {font-size:1.15rem;margin:0}
+.p7 h3 {font-size:1rem;margin:.4rem 0}
+.p7 .nl-panel {padding:20px}
+.p7 .rv-layout {grid-template-columns:minmax(320px,36%) minmax(0,1fr)}
+.p7 aside {position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.p7 .rv-source {white-space:pre-wrap;background:#f5f9f8;padding:14px;border:1px solid var(--line);border-radius:12px;unicode-bidi:plaintext;overflow-wrap:anywhere}
+.p7 .rv-source::selection {color:#112e39;background:#ffe090}
+.p7 .rv-axes {grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.p7 select,.p7 input {max-width:100%}
+.p7 label {display:grid;gap:4px;min-width:0;font-size:14px}
+.p7 .rv-quote {white-space:pre-wrap;overflow-wrap:anywhere}
+.p7 .rv-row-actions {margin:6px 0}
+.p7 .rv-row-actions button:hover {background:var(--ink)}
+.p7 .rv-pills button:not([aria-pressed=true]):hover {color:var(--sea);border-color:var(--sea)}
+.p7 .rv-fieldset {min-width:0}
+.p7 pre {font:13px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.p7 .rv-box {min-width:0}
+.p7 .p7-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.p7 ul {padding-inline-start:18px;font-size:14px}
+.p7 .rv-bar {padding:4px 0;gap:8px}
+.p7 .rv-bar button {padding:7px 14px}
+.p7 code {font-size:.88em}
+.p7 textarea {margin:0;padding:10px;font-size:16px}
+.p7 .nl-submit {margin-inline-start:0}
+.p7 button:focus-visible,.p7 select:focus-visible {outline:3px solid #a66100}
+@media(max-width:900px){.p7 .rv-layout,.p7 .p7-pair {grid-template-columns:1fr}.p7 aside {position:static;max-height:none}}

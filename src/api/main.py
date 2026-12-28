@@ -1,4 +1,4 @@
-"""Experimental weak-label AraBERT REST API."""
+"""Local Students & Careers NLU API."""
 
 import logging
 import os
@@ -6,14 +6,20 @@ import time
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request
+from pydantic import ValidationError
 
+from src.api.evidence import load_evidence
+from src.api.careers import router as careers_router
+from src.api.review_routes import router as review_router
 from src.api.inference import AraBertInference, InvalidInputError, ModelParser
+from src.api.projections import ProjectionRequest, project_slots
 from src.api.qwen import QwenInvalidResponse, QwenUnavailable
 from src.api.schemas import (
     ComparisonRequest, ComparisonResponse, HealthResponse, ModelError, ModelResult,
     PredictionRequest, PredictionResponse,
 )
 from src.data.normalization import normalize_text
+from src.data.v2_normalization import UnsupportedNormalizationRuntime
 
 
 logger = logging.getLogger(__name__)
@@ -22,7 +28,11 @@ logger = logging.getLogger(__name__)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     device = os.environ.get("ARABERT_DEVICE", "cpu")
-    app.state.inference = AraBertInference.load(device)
+    try:
+        app.state.inference = AraBertInference.load(device)
+    except (OSError, ValueError, RuntimeError, ImportError):
+        logger.warning("AraBERT unavailable. Check local checkpoints and ARABERT_DEVICE.")
+        app.state.inference = None
     app.state.parser = ModelParser(app.state.inference)
     yield
     del app.state.parser
@@ -30,12 +40,34 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Experimental Students & Careers NLU", lifespan=lifespan)
+app.include_router(careers_router)
+app.include_router(review_router)
+
+
+@app.get("/evaluation")
+def evaluation():
+    try:
+        return load_evidence()
+    except (OSError, ValueError, KeyError, TypeError, ValidationError):
+        logger.exception("Recorded evaluation evidence is unavailable or invalid")
+        raise HTTPException(status_code=503, detail="Recorded evaluation evidence is unavailable") from None
+
+
+@app.post("/project-slots")
+def project_original_slots(body: ProjectionRequest):
+    try:
+        return {"slots": project_slots(body)}
+    except UnsupportedNormalizationRuntime:
+        logger.warning("Original-text slot mapping requires the supported normalization runtime")
+        raise HTTPException(status_code=503, detail="Original-text offset mapping is unavailable") from None
 
 
 @app.get("/health", response_model=HealthResponse)
 def health(request: Request):
     service = getattr(request.app.state, "inference", None)
     if service is None:
+        if getattr(request.app.state, "parser", None) is not None:
+            return HealthResponse(status="degraded", device="AraBERT unavailable")
         raise HTTPException(status_code=503, detail="Models are not ready")
     return HealthResponse(status="ready", device=service.device)
 
@@ -70,9 +102,13 @@ def compare(body: ComparisonRequest, request: Request):
         prediction = None
         error = None
         try:
+            if model == "arabert" and getattr(request.app.state, "inference", None) is None:
+                raise FileNotFoundError
             prediction = PredictionResponse(**parser.parse(normalized, model))
             if prediction.normalized_text != normalized:
                 raise ValueError("Model returned inconsistent normalized text")
+        except FileNotFoundError:
+            error = ModelError(code="unavailable", message="Model assets unavailable")
         except InvalidInputError:
             error = ModelError(code="invalid_input", message="Input exceeds the model limit")
         except QwenUnavailable:

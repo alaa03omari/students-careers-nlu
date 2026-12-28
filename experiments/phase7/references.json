@@ -1,0 +1,171 @@
+{
+  "designation": "Experimental / Weakly Supervised / Not Approved",
+  "frozen_at": "2026-12-28T01:20:59.435494+00:00",
+  "phase6_index": "6cb68f99ce8b9c35e387498cb1639bae64d0c96a9474875a7c2e3c88823d4ab6",
+  "phase5_index": "f5e5b0720481df369607805500f69b72b7cbef6b3acbb6273c00f03dac63e333",
+  "seeds": [
+    42,
+    73,
+    101,
+    137,
+    211
+  ],
+  "checkpoints": {
+    "A-42": {
+      "path": "experiments/phase5/runs/experimental_weakly_supervised_not_approved_20261228T002026Z/A/experimental_weakly_supervised_not_approved.safetensors",
+      "sha256": "ed8baf19b443a88e11a1b12d492f06f396c5afbb020295b8b25c2f11d2c35993"
+    },
+    "B-42": {
+      "path": "experiments/phase5/runs/experimental_weakly_supervised_not_approved_20261228T002026Z/B/experimental_weakly_supervised_not_approved.safetensors",
+      "sha256": "3c9c1c5c656fdc102c1ec60d8368406e1b5831b0e4059a008a882faca3c276b8"
+    },
+    "C-42": {
+      "path": "experiments/phase5/runs/experimental_weakly_supervised_not_approved_20261228T002026Z/C/experimental_weakly_supervised_not_approved.safetensors",
+      "sha256": "01f72e706696f5f110e53b820054c05e626c735ad8e8a7bb1f4348b5b7ae1699"
+    },
+    "A-73": {
+      "path": "experiments/phase6/runs/73/A/experimental_weakly_supervised_not_approved.safetensors",
+      "sha256": "7c6dc686045e334057bf9ecd2cc575640c66067f86f632470542f43ebd912a5b"
+    },
+    "B-73": {
+      "path": "experiments/phase6/runs/73/B/experimental_weakly_supervised_not_approved.safetensors",
+      "sha256": "57ae178dfe4e3f479455883e60f0fe6bb6c1cd536e7d98cde2166aeaa19355ba"
+    },
+    "C-73": {
+      "path": "experiments/phase6/runs/73/C/experimental_weakly_supervised_not_approved.safetensors",
+      "sha256": "9e418b2e91ffc727d44252ac650c24d5df20e7740669285afc88983e5abf45ee"
+    },
+    "A-101": {
+      "path": "experiments/phase6/runs/101/A/experimental_weakly_supervised_not_approved.safetensors",
+      "sha256": "4e474c7b644e69b8f826f95b4973465ac7798255b39deee86b579ec2e1180513"
+    },
+    "B-101": {
+      "path": "experiments/phase6/runs/101/B/experimental_weakly_supervised_not_approved.safetensors",
+      "sha256": "6a85b76d7af71717857ad744fc83091669ec451005fb424e0ecd988690f6bc78"
+    },
+    "C-101": {
+      "path": "experiments/phase6/runs/101/C/experimental_weakly_supervised_not_approved.safetensors",
+      "sha256": "00223665eff5c0345107f1c66e286959ac5d3ac8b2f2b81c1f570410e1038d54"
+    },
+    "A-137": {
+      "path": "experiments/phase6/runs/137/A/experimental_weakly_supervised_not_approved.safetensors",
+      "sha256": "11bb17ad86a870163adba37a0fe69d80c9619cd4d78730d35f93264444c24e94"
+    },
+    "B-137": {
+      "path": "experiments/phase6/runs/137/B/experimental_weakly_supervised_not_approved.safetensors",
+      "sha256": "d2b627ebab9b1fc5e53d25cd695d3eae245d5fff008e88fd594791d3c20e4214"
+    },
+    "C-137": {
+      "path": "experiments/phase6/runs/137/C/experimental_weakly_supervised_not_approved.safetensors",
+      "sha256": "e175e55ef896cfa353560735a29c98cc04f571c1e8468f47c6b68cdd6313b565"
+    },
+    "A-211": {
+      "path": "experiments/phase6/runs/211/A/experimental_weakly_supervised_not_approved.safetensors",
+      "sha256": "29ee0772f65e0e55b689c6050389e19756600dbf96edf2f2acce44821913f776"
+    },
+    "B-211": {
+      "path": "experiments/phase6/runs/211/B/experimental_weakly_supervised_not_approved.safetensors",
+      "sha256": "bab726140531e2f123d5342021b76f66fc34b12fcaa529659b25f221a35b53aa"
+    },
+    "C-211": {
+      "path": "experiments/phase6/runs/211/C/experimental_weakly_supervised_not_approved.safetensors",
+      "sha256": "6c7b0fcc78aff821b9b95f5fb7766c915fe508ad119b3d44863ad6a3aba16a48"
+    }
+  },
+  "primary": "F",
+  "control": "C",
+  "historical": [
+    "A",
+    "B",
+    "P"
+  ],
+  "recipes": {
+    "F": "C + observed training pairs",
+    "P": "C + start cost 3",
+    "C": "segment, start 1.5, inside 0.15"
+  },
+  "train_pairs": {
+    "no_task": {
+      "major": 62,
+      "university": 63,
+      "country": 25,
+      "job_title": 24,
+      "degree_level": 26,
+      "city": 40,
+      "industry": 18
+    },
+    "compare_paths": {
+      "major": 308,
+      "industry": 118,
+      "job_title": 148
+    },
+    "ask_admission_score": {
+      "major": 220,
+      "admission_year": 61,
+      "university": 86,
+      "city": 8
+    },
+    "ask_salary": {
+      "job_title": 238,
+      "city": 75,
+      "country": 39,
+      "degree_level": 9,
+      "industry": 9
+    },
+    "ask_university_info": {
+      "university": 209,
+      "country": 8
+    },
+    "ask_tuition_fees": {
+      "degree_level": 35,
+      "major": 121,
+      "university": 122,
+      "country": 16
+    },
+    "ask_scholarship": {
+      "major": 80,
+      "country": 41,
+      "university": 102,
+      "degree_level": 67
+    },
+    "ask_job_requirements": {
+      "job_title": 187,
+      "industry": 52,
+      "country": 8,
+      "degree_level": 7
+    },
+    "ask_career_path": {
+      "major": 65,
+      "industry": 96,
+      "job_title": 122
+    },
+    "ask_university_location": {
+      "university": 201,
+      "city": 26
+    },
+    "ask_major_courses": {
+      "major": 246,
+      "city": 8,
+      "university": 8
+    },
+    "ask_job_opportunities": {
+      "major": 128,
+      "city": 111,
+      "industry": 109,
+      "job_title": 32,
+      "country": 28
+    },
+    "out_of_scope": {
+      "university": 2
+    }
+  },
+  "train_projection": "a88da23d341934d358b766656eb485a67aa322c7c3edd8c233127902744b9b3a",
+  "validation_used_for_support": false,
+  "source_hashes": {
+    "train.py": "561998bdaad213696573a87878c482e519b0a01bff12140743b159e138ce768c",
+    "evaluate.py": "ec217dadae5b5d766d72d2e86adf41de15c5f97305d5a1564680c0bc02e6fdb4",
+    "intervene.py": "473f2dcdb74254a7f0522f40fb4f42becccce24a01f40e09ae14cfb56bce1b39",
+    "intervention_lock.json": "18db1879e390c1577fbbedb86302021430a272676dab12e9813a013f4dd6ae29",
+    "analysis.py": "6bb652b5016011e5c689f4ea3d90644f9401126384f20548ede4f9f4f9b2172b"
+  }
+}

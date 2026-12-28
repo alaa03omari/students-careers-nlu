@@ -23,6 +23,7 @@ from src.evaluation.compare_fewshot_intents import (
     training_provenance,
 )
 from src.evaluation.compare_intents import LABELS, OUTPUT_SCHEMA, evaluate_records
+from src.models.arabert_data import ROOT
 from src.models.arabert_weak_data import CANDIDATE_DIRECTORY
 
 
@@ -95,6 +96,77 @@ class FewShotIntentComparisonTests(unittest.TestCase):
             data_info["input_sha256"]["validation.jsonl"] = "changed"
             with self.assertRaisesRegex(RuntimeError, "changed"):
                 load_few_shot_inputs()
+
+    def test_remediation_preflight_uses_subset_and_original_provenance(self):
+        examples = demonstrations()
+        validation = [record("validation-1", "ask_salary", "validation text", "validation")]
+        excluded = [
+            record("excluded-1", "ask_salary", "excluded one", "validation"),
+            record("excluded-2", "ask_salary", "excluded two", "validation"),
+        ]
+        info = {
+            "manifest_sha256": "manifest", "validation_sha256": "derived",
+            "original_validation_sha256": "original", "provenance_sha256": "provenance",
+            "quarantined_ids": [item.id for item in excluded], "record_ids": ["validation-1"],
+        }
+        data_info = {
+            "manifest_sha256": "manifest",
+            "input_sha256": {
+                "train.jsonl": "train", "validation.jsonl": "original", "provenance.jsonl": "provenance",
+            },
+        }
+        with patch("src.evaluation.compare_fewshot_intents.load_inputs", return_value=(validation, info)) as load, patch(
+            "src.evaluation.compare_fewshot_intents.load_weak_candidate",
+            return_value=(examples + excluded + validation, data_info),
+        ), patch("src.evaluation.compare_fewshot_intents.training_provenance", return_value={}):
+            selected, returned_info, _, train_hash, _ = load_few_shot_inputs(use_remediation=True)
+            self.assertEqual(selected, validation)
+            self.assertEqual(returned_info["validation_sha256"], "derived")
+            self.assertEqual(train_hash, "train")
+            load.assert_called_once_with(ROOT, use_remediation=True)
+            data_info["input_sha256"]["validation.jsonl"] = "changed"
+            with self.assertRaisesRegex(RuntimeError, "changed"):
+                load_few_shot_inputs(use_remediation=True)
+
+    def test_check_inputs_flag_reports_both_validation_fingerprints(self):
+        info = {
+            "validation_sha256": "derived", "validation_count": 249,
+            "original_validation_sha256": "original", "original_validation_count": 251,
+            "remediation_status": "REVIEW REMEDIATION CANDIDATE - NOT APPROVED DATA",
+            "validation_limitations": [
+                "Experimental derived weak-label validation subset, not an independent validation set.",
+            ],
+        }
+        with patch("src.evaluation.compare_fewshot_intents.load_few_shot_inputs",
+                   return_value=((), info, (), "train", {})) as load, patch(
+            "src.evaluation.compare_fewshot_intents._ollama_identity", side_effect=AssertionError("network")
+        ), patch("builtins.print") as output:
+            self.assertEqual(main(["--check-inputs", "--use-remediation"]), 0)
+            load.assert_called_once_with(use_remediation=True)
+            summary = json.loads(output.call_args.args[0])
+            self.assertEqual((summary["validation_count"], summary["original_validation_count"]), (249, 251))
+            self.assertEqual((summary["validation_sha256"], summary["original_validation_sha256"]), ("derived", "original"))
+            self.assertEqual(summary["remediation_status"], info["remediation_status"])
+            self.assertEqual(summary["validation_limitations"], info["validation_limitations"])
+
+    def test_remediation_report_contains_verified_status(self):
+        info = {
+            "remediation_status": "REVIEW REMEDIATION CANDIDATE - NOT APPROVED DATA",
+            "validation_limitations": [
+                "Experimental derived weak-label validation subset, not an independent validation set.",
+            ],
+        }
+        with tempfile.TemporaryDirectory() as directory, patch(
+            "src.evaluation.compare_fewshot_intents.ROOT", Path(directory)
+        ), patch(
+            "src.evaluation.compare_fewshot_intents.load_few_shot_inputs",
+            return_value=((), info, (), "train", {}),
+        ), patch(
+            "src.evaluation.compare_fewshot_intents._ollama_identity", return_value={}
+        ), patch.object(Path, "write_text", side_effect=RuntimeError("report captured")) as write:
+            with self.assertRaisesRegex(RuntimeError, "report captured"):
+                main(["--use-remediation", "--run-name", "fewshot-remediation"])
+            self.assertEqual(json.loads(write.call_args.args[0])["input"], info)
 
     def test_provenance_requires_original_and_output_training_splits(self):
         examples = demonstrations()[:1]

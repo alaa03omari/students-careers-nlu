@@ -169,8 +169,10 @@ textarea::placeholder { color: #b6c0b9; opacity: 1; }
 .result-block-heading { display: flex; justify-content: space-between; align-items: center; }
 .result-count { color: #a2b0a7; font: 10px Arial, sans-serif; }
 .entities { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.entity { display: flex; align-items: center; gap: 8px; border: 1px solid #e0ebe1; border-radius: 4px; padding: 7px 10px; background: #f7faf6; font-size: 11px; }
+.entity { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; border: 1px solid #e0ebe1; border-radius: 4px; padding: 7px 10px; background: #f7faf6; font-size: 11px; }
 .entity span { color: #758b80; }.entity strong { color: #286f62; font-weight: 600; overflow-wrap: anywhere; }
+.entity small, .intent-note, .projection-error { color: #71817a; font-size: 10px; line-height: 1.8; }
+.intent-note { margin: 10px 0 0; }.projection-error { color: #995f4c; }
 .no-entities { margin: 10px 0 0; color: #8c9a92; font-size: 11px; }
 .text-details { display: grid; gap: 15px; }
 .text-details p { margin: 5px 0 0; color: #50645d; font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; text-align: start; }
@@ -190,6 +192,30 @@ textarea::placeholder { color: #b6c0b9; opacity: 1; }
 .step > span { color: #93ad9e; font: 11px Arial, sans-serif; padding-top: 5px; }
 .step h3 { margin: 0 0 4px; font-size: 12px; font-weight: 600; }
 .step p { margin: 0; color: #96a39a; font-size: 10px; line-height: 1.8; }
+.overview-note { margin: 24px 0 0; color: #63766e; font-size: 12px; line-height: 2; }
+.information-section { padding: 30px 0; border-top: 1px solid #dfe3dc; color: #536762; font-size: 12px; line-height: 2; }
+.information-heading h2 { margin: 4px 0 18px; color: #172c3b; font-size: 19px; }
+.information-section h3 { margin: 20px 0 8px; color: #243f3d; font-size: 14px; }
+.information-section h4 { margin: 10px 0 5px; font-size: 12px; }
+.information-section p { margin-bottom: 12px; }
+.information-section code { overflow-wrap: anywhere; }
+.information-section details { margin: 14px 0; }
+.information-section summary { color: #247c70; cursor: pointer; font-weight: 600; }
+.evidence-warning { padding: 14px 16px; border: 1px solid #e9dac4; border-radius: 5px; background: #faf6ed; color: #765d3b; }
+.evidence-warning strong { display: block; direction: ltr; text-align: start; }
+.evidence-warning p { margin: 5px 0 0; }
+.table-scroll { overflow-x: auto; }
+.evidence-table { width: 100%; min-width: 430px; border-collapse: collapse; background: #fff; }
+.evidence-table caption { padding: 14px 0 6px; text-align: start; font-weight: 600; }
+.evidence-table th, .evidence-table td { border: 1px solid #e2e7e1; padding: 8px 12px; text-align: start; }
+.evidence-table thead th { background: #f3f8f4; color: #356c60; }
+.evidence-table tbody th { font-weight: 500; text-align: left; }
+.evidence-table td { text-align: left; font-variant-numeric: tabular-nums; }
+.evidence-source { text-align: left; overflow-wrap: anywhere; }
+.method-grid, .distribution-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.method-grid article { padding: 4px 16px 10px; border: 1px solid #e2e7e1; border-radius: 5px; background: #fff; }
+.distribution-list { list-style: none; margin: 0; padding: 0; }
+.distribution-list li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid #e5e9e2; }
 .page-footer { display: flex; justify-content: space-between; gap: 16px; padding: 21px 0 24px; border-top: 1px solid #dfe3dc; color: #a3aea5; font-size: 10px; }
 .page-footer > span:last-child { font: 700 9px Arial, sans-serif; letter-spacing: .6px; }.footer-divider { margin: 0 4px; }
 
@@ -211,6 +237,7 @@ textarea::placeholder { color: #b6c0b9; opacity: 1; }
   .sidebar-content { padding: 0 24px 10px; }
   .nav-caption, .sidebar-bottom { display: none; }
   .nav { flex-direction: row; }
+  .nav { flex-wrap: wrap; }
   .nav-link { min-height: 38px; padding: 0 12px; font-size: 12px; }
   .nav-chevron { display: none; }
   .topbar { height: 55px; padding-inline: 24px; }
@@ -238,4 +265,5 @@ textarea::placeholder { color: #b6c0b9; opacity: 1; }
   .about-heading > span { display: none; }
   .page-footer { flex-wrap: wrap; }
   .model-results.two-models { grid-template-columns: 1fr; }
+  .method-grid, .distribution-grid { grid-template-columns: 1fr; }
 }

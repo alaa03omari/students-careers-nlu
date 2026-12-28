@@ -5,8 +5,9 @@ import {
   Compass, CornerDownLeft, FileText, Info, Layers2, LoaderCircle,
   MessageSquareText, RefreshCw, ScanText, TriangleAlert,
 } from 'lucide-react'
-import { ApiError, compare, getHealth } from './api'
-import type { Comparison, ModelResult, ModelSelection, Prediction, Slot } from './api'
+import { ApiError, compare, getHealth, projectOriginalSlots } from './api'
+import type { Comparison, Model, ModelResult, ModelSelection, OriginalSlot, Prediction, Slot } from './api'
+import Evaluation from './Evaluation'
 
 const example = 'بدي أعرف شو المواد اللي بدرسها تخصص هندسة البرمجيات'
 
@@ -23,6 +24,7 @@ const intentNames: Record<string, string> = {
   ask_major_courses: 'مواد التخصص',
   ask_job_opportunities: 'فرص العمل',
   out_of_scope: 'خارج نطاق الدراسة والعمل',
+  no_task: 'لا توجد مهمة',
 }
 
 const slotNames: Record<string, string> = {
@@ -37,7 +39,12 @@ const slotNames: Record<string, string> = {
 }
 
 type Connection = 'checking' | 'ready' | 'offline'
-type Result = { input: string; comparison: Comparison }
+type Result = {
+  input: string
+  comparison: Comparison
+  projections: Partial<Record<Model, (OriginalSlot | null)[]>>
+  projectionError: boolean
+}
 
 const modelNames = { arabert: 'AraBERT', qwen: 'Qwen 3.5 · 4B' }
 const errorMessages: Record<string, string> = {
@@ -75,9 +82,21 @@ function Sidebar() {
             <span>تحليل السؤال</span>
             <ChevronLeft className="nav-chevron" size={16} />
           </a>
+          <a className="nav-link" href="#model-selection">
+            <Layers2 size={19} strokeWidth={1.7} />
+            <span>مقارنة النموذجين</span>
+          </a>
           <a className="nav-link" href="#about">
             <BookOpenText size={19} strokeWidth={1.7} />
-            <span>كيف يعمل؟</span>
+            <span>نظرة عامة</span>
+          </a>
+          <a className="nav-link" href="#evaluation">
+            <FileText size={19} strokeWidth={1.7} />
+            <span>التقييم</span>
+          </a>
+          <a className="nav-link" href="#methodology">
+            <Layers2 size={19} strokeWidth={1.7} />
+            <span>البيانات والمنهجية</span>
           </a>
         </nav>
       </div>
@@ -127,7 +146,11 @@ function EmptyResult() {
   )
 }
 
-function PredictionContent({ prediction, other }: { prediction: Prediction; other?: Prediction }) {
+function PredictionContent({ prediction, other, originalSlots }: {
+  prediction: Prediction
+  other?: Prediction
+  originalSlots?: (OriginalSlot | null)[]
+}) {
   const otherSlots = other ? new Set(other.slots.map(slotKey)) : null
   return (
     <div className="result-content">
@@ -144,6 +167,8 @@ function PredictionContent({ prediction, other }: { prediction: Prediction; othe
             <strong>{intentNames[prediction.intent] ?? prediction.intent}</strong>
             <span className="technical-label" dir="ltr">{prediction.intent}</span>
           </div>
+          {prediction.intent === 'out_of_scope' && <p className="intent-note">توقع النموذج طلبًا خارج نطاق الدراسة والعمل؛ هذه الفئة لا تعني عدم وجود طلب.</p>}
+          {prediction.intent === 'no_task' && <p className="intent-note">لا توجد مهمة فعلية في هذا التوقع؛ وهي مختلفة عن طلب خارج النطاق.</p>}
         </div>
       </div>
       <div className="result-block">
@@ -157,6 +182,10 @@ function PredictionContent({ prediction, other }: { prediction: Prediction; othe
               <div className={`entity ${otherSlots && !otherSlots.has(slotKey(slot)) ? 'entity-different' : ''}`} key={`${slot.name}-${slot.start}-${slot.end}-${index}`}>
                 <span>{slotNames[slot.name] ?? slot.name}</span>
                 <strong dir="auto">{slot.value}</strong>
+                <small dir="ltr">normalized [{slot.start}, {slot.end})</small>
+                {originalSlots?.[index] ? <small dir="auto">
+                  الأصلي: {originalSlots[index]?.value} <b dir="ltr">[{originalSlots[index]?.start}, {originalSlots[index]?.end})</b>
+                </small> : <small>موضع النص الأصلي غير متاح بثقة</small>}
               </div>
             ))}
           </div>
@@ -166,7 +195,11 @@ function PredictionContent({ prediction, other }: { prediction: Prediction; othe
   )
 }
 
-function ModelCard({ result, other }: { result: ModelResult; other?: Prediction }) {
+function ModelCard({ result, other, originalSlots }: {
+  result: ModelResult
+  other?: Prediction
+  originalSlots?: (OriginalSlot | null)[]
+}) {
   return (
     <article className="model-card">
       <div className="model-card-header">
@@ -178,7 +211,7 @@ function ModelCard({ result, other }: { result: ModelResult; other?: Prediction 
         <div className="model-latency"><span>الوقت</span><strong dir="ltr">{result.latency_ms.toFixed(1)} ms</strong></div>
       </div>
       {result.status === 'success'
-        ? <PredictionContent prediction={result.prediction} {...(other ? { other } : {})} />
+        ? <PredictionContent prediction={result.prediction} {...(other ? { other } : {})} {...(originalSlots ? { originalSlots } : {})} />
         : <div className="model-error" role="alert"><p>{errorMessages[result.error.code] ?? result.error.message}</p></div>}
     </article>
   )
@@ -204,11 +237,13 @@ function ResultContent({ result }: { result: Result }) {
       <div className={`model-results ${comparison.results.length === 2 ? 'two-models' : ''}`}>
         {comparison.results.map((item, index) => {
           const other = comparison.results[index === 0 ? 1 : 0]
-          return <ModelCard key={item.model} result={item} {...(other?.status === 'success' && item.status === 'success' ? { other: other.prediction } : {})} />
+          return <ModelCard key={item.model} result={item} {...(other?.status === 'success' && item.status === 'success' ? { other: other.prediction } : {})} {...(result.projections[item.model] ? { originalSlots: result.projections[item.model] } : {})} />
         })}
       </div>
       <div className="result-shared">
-        <p className="latency-note">الوقت لكل طلب مباشر ويشمل المعالجة؛ قد يتأثر بتحميل النموذج وخدمة Ollama، وليس قياسًا معياريًا.</p>
+        <p className="latency-note">الوقت لكل طلب مباشر يبدأ بعد تهيئة النص المشتركة؛ يتضمن تنفيذ النموذج وخدمة Ollama وقد يتأثر بالتحميل، وليس قياسًا معياريًا.</p>
+        <p className="latency-note">الحدود بنقاط Unicode وبداية مشمولة ونهاية مستثناة. حدود النموذج على النص بعد التهيئة؛ تُعرض حدود الأصل فقط عند تحقق المطابقة. ربط الحدود لا يدخل في زمن النموذج.</p>
+        {result.projectionError && <p className="projection-error" role="status">تعذّر الاتصال بخدمة ربط حدود النص الأصلي؛ تبقى حدود النص المهيّأ متاحة.</p>}
         <div className="text-details">
         <div>
           <span className="field-label">السؤال الأصلي</span>
@@ -269,7 +304,17 @@ function App() {
     setResult(null)
     try {
       const comparison = await compare(submitted, model)
-      setResult({ input: submitted, comparison })
+      const projections: Result['projections'] = {}
+      let projectionError = false
+      await Promise.all(comparison.results.map(async (item) => {
+        if (item.status !== 'success' || item.prediction.slots.length === 0) return
+        try {
+          projections[item.model] = await projectOriginalSlots(submitted, comparison.normalized_text, item.prediction.slots)
+        } catch {
+          projectionError = true
+        }
+      }))
+      setResult({ input: submitted, comparison, projections, projectionError })
       setConnection('ready')
     } catch (caught) {
       if (caught instanceof ApiError && caught.status === 0) setConnection('offline')
@@ -310,7 +355,7 @@ function App() {
                 <span className="section-icon"><MessageSquareText size={19} strokeWidth={1.6} /></span>
               </div>
               <form className="input-card" onSubmit={(event) => void handleSubmit(event)}>
-                <fieldset className="model-selector" disabled={loading}>
+                <fieldset id="model-selection" className="model-selector" disabled={loading}>
                   <legend>النموذج</legend>
                   <div className="model-options">
                     {([
@@ -319,7 +364,7 @@ function App() {
                       ['both', 'مقارنة النموذجين'],
                     ] as const).map(([value, label]) => (
                       <label key={value} className={model === value ? 'selected' : ''}>
-                        <input type="radio" name="model" value={value} checked={model === value} onChange={() => setModel(value)} />
+                        <input type="radio" name="model" value={value} checked={model === value} onChange={() => { setModel(value); setResult(null) }} />
                         <span dir={value === 'both' ? 'rtl' : 'ltr'}>{label}</span>
                       </label>
                     ))}
@@ -335,7 +380,7 @@ function App() {
                     id="question"
                     dir="auto"
                     value={text}
-                    onChange={(event) => setText(event.target.value)}
+                    onChange={(event) => { setText(event.target.value); setResult(null) }}
                     placeholder="مثلاً: شو المواد اللي بدرسها بتخصص هندسة البرمجيات؟"
                     aria-describedby="input-help"
                     disabled={loading}
@@ -344,7 +389,7 @@ function App() {
                 </div>
                 <div className="example-row">
                   <span>تحتاج مثالًا؟</span>
-                  <button type="button" onClick={() => { setText(example); setError('') }} disabled={loading}>
+                  <button type="button" onClick={() => { setText(example); setError(''); setResult(null) }} disabled={loading}>
                     جرّب سؤالًا جاهزًا <ArrowUpLeft size={14} />
                   </button>
                 </div>
@@ -391,7 +436,9 @@ function App() {
               <div className="step"><span>02</span><div><h3>نحلّل المعنى</h3><p>يحدّد النموذج النية والكيانات المذكورة.</p></div></div>
               <div className="step"><span>03</span><div><h3>راجع النتيجة</h3><p>اطّلع على التوقع بوصفه نتيجة تجريبية.</p></div></div>
             </div>
+            <p className="overview-note">يساعد المشروع على فهم أسئلة الدراسة والعمل لا الإجابة عنها. يستخدم AraBERT نماذج محلية مدرّبة على تسميات ضعيفة، بينما يستخدم Qwen تعليمات لنموذج محلي عبر Ollama. النتائج قابلة للخطأ، والدعم الشامل للهجات وArabizi لم يُثبت باختبار بشري مستقل. واجهة V1 لا تتنبأ بـ<code>no_task</code>.</p>
           </section>
+          <Evaluation />
           <footer className="page-footer"><span>صُمّم لفهم الأسئلة، خطوة بخطوة.</span><span dir="ltr">CAREER COMPASS <span className="footer-divider">/</span> 2026</span></footer>
         </div>
       </main>

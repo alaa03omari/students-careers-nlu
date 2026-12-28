@@ -30,6 +30,33 @@ export type Comparison = {
   disclaimer: string
 }
 
+export type OriginalSlot = { start: number; end: number; value: string }
+
+export type EvidenceMetrics = {
+  intent_accuracy: number
+  slot_precision: number | null
+  slot_recall: number | null
+  slot_f1: number | null
+  full_message_accuracy: number
+  oos_recall: number | null
+  latency_p50_ms: number
+  latency_p95_ms: number
+  failure_count: number
+  slot_counts: { true_positives: number; false_positives: number; false_negatives: number }
+}
+
+export type Distribution = { count: number; intent: Record<string, number>; language: Record<string, number> }
+export type Evidence = {
+  report_id: string
+  report_source: string
+  manifest_source: string
+  validation_sha256: string
+  record_count: number
+  arabert_device: string
+  systems: { arabert: EvidenceMetrics; qwen_zero_shot: EvidenceMetrics }
+  distributions: { train: Distribution; validation: Distribution; test: Distribution }
+}
+
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
     super(message)
@@ -110,6 +137,102 @@ export async function predict(text: string): Promise<Prediction> {
     body: JSON.stringify({ text }),
   })
   return parsePrediction(value)
+}
+
+export async function projectOriginalSlots(
+  text: string, normalizedText: string, slots: Slot[],
+): Promise<(OriginalSlot | null)[]> {
+  const value = await request('/project-slots', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text, normalized_text: normalizedText, slots }),
+  })
+  if (!isObject(value) || !Array.isArray(value.slots) || value.slots.length !== slots.length) {
+    throw new ApiError(200, 'تعذّر التحقق من مواقع الكيانات في النص الأصلي.')
+  }
+  const characters = Array.from(text)
+  return value.slots.map((slot: unknown) => {
+    if (slot === null) return null
+    if (
+      !isObject(slot) || typeof slot.start !== 'number' || typeof slot.end !== 'number' ||
+      typeof slot.value !== 'string' || !Number.isInteger(slot.start) || !Number.isInteger(slot.end) ||
+      slot.start < 0 || slot.start >= slot.end || slot.end > characters.length ||
+      characters.slice(slot.start, slot.end).join('') !== slot.value
+    ) {
+      throw new ApiError(200, 'تعذّر التحقق من مواقع الكيانات في النص الأصلي.')
+    }
+    return { start: slot.start, end: slot.end, value: slot.value }
+  })
+}
+
+function isNonnegativeNumber(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0
+}
+
+function isNullableRate(value: unknown): value is number | null {
+  return value === null || (isNonnegativeNumber(value) && value <= 1)
+}
+
+function parseMetrics(value: unknown): EvidenceMetrics {
+  if (
+    !isObject(value) || !isNullableRate(value.intent_accuracy) || value.intent_accuracy === null ||
+    !isNullableRate(value.slot_precision) || !isNullableRate(value.slot_recall) || !isNullableRate(value.slot_f1) ||
+    !isNullableRate(value.full_message_accuracy) || value.full_message_accuracy === null ||
+    !isNullableRate(value.oos_recall) || !isNonnegativeNumber(value.latency_p50_ms) ||
+    !isNonnegativeNumber(value.latency_p95_ms) || !isNonnegativeNumber(value.failure_count) ||
+    !isObject(value.slot_counts) || !isNonnegativeNumber(value.slot_counts.true_positives) ||
+    !isNonnegativeNumber(value.slot_counts.false_positives) || !isNonnegativeNumber(value.slot_counts.false_negatives)
+  ) throw new ApiError(200, 'تقرير التقييم المسجل غير صالح.')
+  return {
+    intent_accuracy: value.intent_accuracy, slot_precision: value.slot_precision,
+    slot_recall: value.slot_recall, slot_f1: value.slot_f1,
+    full_message_accuracy: value.full_message_accuracy, oos_recall: value.oos_recall,
+    latency_p50_ms: value.latency_p50_ms, latency_p95_ms: value.latency_p95_ms,
+    failure_count: value.failure_count,
+    slot_counts: {
+      true_positives: value.slot_counts.true_positives,
+      false_positives: value.slot_counts.false_positives,
+      false_negatives: value.slot_counts.false_negatives,
+    },
+  }
+}
+
+function parseDistribution(value: unknown): Distribution {
+  if (
+    !isObject(value) || !isNonnegativeNumber(value.count) ||
+    !isObject(value.intent) || !isObject(value.language)
+  ) throw new ApiError(200, 'توزيع البيانات المسجل غير صالح.')
+  function counts(source: Record<string, unknown>): Record<string, number> {
+    return Object.fromEntries(Object.entries(source).map(([key, count]) => {
+      if (!isNonnegativeNumber(count)) throw new ApiError(200, 'توزيع البيانات المسجل غير صالح.')
+      return [key, count]
+    }))
+  }
+  return {
+    count: value.count,
+    intent: counts(value.intent),
+    language: counts(value.language),
+  }
+}
+
+export async function getEvidence(signal?: AbortSignal): Promise<Evidence> {
+  const value = await request('/evaluation', signal ? { signal } : undefined)
+  if (
+    !isObject(value) || typeof value.report_id !== 'string' || typeof value.report_source !== 'string' ||
+    typeof value.manifest_source !== 'string' || typeof value.validation_sha256 !== 'string' ||
+    typeof value.arabert_device !== 'string' ||
+    !isNonnegativeNumber(value.record_count) || !isObject(value.systems) || !isObject(value.distributions)
+  ) throw new ApiError(200, 'تقرير التقييم المسجل غير صالح.')
+  return {
+    report_id: value.report_id, report_source: value.report_source, manifest_source: value.manifest_source,
+    validation_sha256: value.validation_sha256, record_count: value.record_count, arabert_device: value.arabert_device,
+    systems: { arabert: parseMetrics(value.systems.arabert), qwen_zero_shot: parseMetrics(value.systems.qwen_zero_shot) },
+    distributions: {
+      train: parseDistribution(value.distributions.train),
+      validation: parseDistribution(value.distributions.validation),
+      test: parseDistribution(value.distributions.test),
+    },
+  }
 }
 
 export async function compare(text: string, model: ModelSelection): Promise<Comparison> {

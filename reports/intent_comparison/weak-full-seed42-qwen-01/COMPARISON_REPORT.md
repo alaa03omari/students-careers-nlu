@@ -45,7 +45,7 @@ The zero-shot prompt specified the 12 intent labels and their definitions.
 The response was constrained to a JSON object with one required `intent`
 field. The recorded request settings were temperature 0, seed 42,
 `num_predict` 64, thinking disabled, and a 30-second timeout. The complete
-prompt and JSON schema are preserved in [report.json](report.json).
+prompt and JSON schema are preserved in the local `report.json` archive.
 
 ## Results
 
@@ -103,9 +103,9 @@ users is claimed.
 
 The complete configuration, validation provenance, checkpoint hashes,
 label mappings, prompt, schema, and recorded metrics are in
-[report.json](report.json). Ordered paired predictions and per-record
-latencies are in [predictions.jsonl](predictions.jsonl); timestamps and
-total runtime are in [runtime.json](runtime.json). The validation manifest
+the local `report.json`. The private archive keeps ordered predictions
+and per-record latencies in `predictions.jsonl`, with timestamps and
+total runtime in `runtime.json`. The validation manifest
 SHA-256 was
 `e41e013847f9cced41fb8e9c44d384ede6568c003abfa43bde31374a9a6cb668`;
 the provenance sidecar SHA-256 was

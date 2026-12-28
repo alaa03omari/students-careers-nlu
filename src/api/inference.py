@@ -237,6 +237,28 @@ def decode_slots(text, tags, offsets):
     return slots
 
 
+def decode_slots_orphan_i_as_o_experimental(text, tags, offsets):
+    """Decode after replacing originally orphan I-tags with O.
+
+    Compare against the previous original non-special tag, not a modified tag.
+    Explicit opt-in only; default inference continues to use decode_slots.
+    """
+    if len(tags) != len(offsets):
+        raise ValueError("Slot tags and offsets have different lengths")
+    candidate_tags = []
+    previous_tag = None
+    for tag, (start, end) in zip(tags, offsets):
+        if start == end == 0:
+            candidate_tags.append(tag)
+            continue
+        if tag.startswith("I-") and previous_tag not in (f"B-{tag[2:]}", tag):
+            candidate_tags.append("O")
+        else:
+            candidate_tags.append(tag)
+        previous_tag = tag
+    return decode_slots(text, candidate_tags, offsets)
+
+
 class AraBertInference:
     def __init__(self, device, intent_tokenizer, slot_tokenizer, intent_model, slot_model, character_slot=False):
         self.device = device
